@@ -5,13 +5,13 @@ import java.util.List;
 
 public class Submarine implements Ship {
 
-    OrientationStrategy orientation;
+    private OrientationStrategy orientation;
 
     void setOrientation(OrientationStrategy o) {
         this.orientation = o;
     }
 
-    OrientationStrategy getOrientations() {
+    OrientationStrategy getOrientation() {
         return this.orientation;
     }
 
