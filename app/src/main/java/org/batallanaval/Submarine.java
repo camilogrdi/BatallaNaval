@@ -5,6 +5,16 @@ import java.util.List;
 
 public class Submarine implements Ship {
 
+    OrientationStrategy orientation;
+
+    void setOrientation(OrientationStrategy o) {
+        this.orientation = o;
+    }
+
+    OrientationStrategy getOrientations() {
+        return this.orientation;
+    }
+
     @Override
     public int size() {
         return 1;
