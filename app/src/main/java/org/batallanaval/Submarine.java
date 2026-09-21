@@ -1,18 +1,19 @@
 package org.batallanaval;
 
-import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Submarine implements Ship {
 
+    private Set<Coordinate> ocuppiedPositions;
+    private Set<Coordinate> damagedParts;
     private OrientationStrategy orientation;
 
-    void setOrientation(OrientationStrategy o) {
-        this.orientation = o;
-    }
-
-    OrientationStrategy getOrientation() {
-        return this.orientation;
+    public Submarine(Coordinate start, OrientationStrategy orientation) {
+        this.orientation = orientation;
+        this.ocuppiedPositions = new HashSet<>(this.orientation.calculatePositions(start, this.size()));
+        this.damagedParts = new HashSet<>();
     }
 
     @Override
@@ -31,10 +32,22 @@ public class Submarine implements Ship {
     }
 
     @Override
-    public List<Coordinate> getOcuppiedPositions(Coordinate start, int size) {
-        List<Coordinate> positions = new ArrayList<>();
-        positions.add(start);
-        return positions;
+    public List<Coordinate> getOcuppiedPositions() {
+        return this.getOcuppiedPositions();
+    }
+
+    @Override
+    public boolean recordHit(Coordinate position) {
+        if (this.ocuppiedPositions.contains(position)) {
+            this.damagedParts.add(position);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean isSunk() {
+        return this.ocuppiedPositions.size() == this.damagedParts.size();
     }
     
 }
