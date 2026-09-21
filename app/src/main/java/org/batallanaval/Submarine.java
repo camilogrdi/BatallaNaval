@@ -50,7 +50,12 @@ public class Submarine implements Ship {
 
     @Override
     public boolean isSunk() {
-        return this.ocuppiedPositions.size() == this.damagedParts.size();
+        return ocuppiedPositions.size() == damagedParts.size();
+    }
+
+    @Override 
+    public boolean isPlaced() {
+        return !ocuppiedPositions.isEmpty();
     }
     
 }

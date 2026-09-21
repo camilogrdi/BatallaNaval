@@ -13,4 +13,6 @@ public interface Ship {
     boolean recordHit(Coordinate position);
 
     boolean isSunk();
+
+    boolean isPlaced();
 }
