@@ -8,12 +8,15 @@ public class Submarine implements Ship {
 
     private Set<Coordinate> ocuppiedPositions;
     private Set<Coordinate> damagedParts;
-    private OrientationStrategy orientation;
 
-    public Submarine(Coordinate start, OrientationStrategy orientation) {
-        this.orientation = orientation;
-        this.ocuppiedPositions = new HashSet<>(this.orientation.calculatePositions(start, this.size()));
+    public Submarine() {
+        this.ocuppiedPositions = new HashSet<>();
         this.damagedParts = new HashSet<>();
+    }
+
+    @Override
+    public void setPositions(Coordinate start, OrientationStrategy orientation) {
+        this.ocuppiedPositions.addAll(orientation.calculatePositions(start, this.size()));
     }
 
     @Override

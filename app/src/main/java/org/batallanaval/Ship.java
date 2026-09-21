@@ -8,6 +8,8 @@ public interface Ship {
     String piece();
     List<Coordinate> getOcuppiedPositions();
 
+    void setPositions(Coordinate start, OrientationStrategy orientation);
+
     boolean recordHit(Coordinate position);
 
     boolean isSunk();
