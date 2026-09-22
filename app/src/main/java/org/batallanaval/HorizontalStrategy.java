@@ -1,13 +1,13 @@
 package org.batallanaval;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 public class HorizontalStrategy implements OrientationStrategy {
 
     @Override
-    public List<Coordinate> calculatePositions(Coordinate start, int size) {
-        List<Coordinate> positions = new ArrayList<>();
+    public Set<Coordinate> calculatePositions(Coordinate start, int size) {
+        Set<Coordinate> positions = new HashSet<>();
 
         int startRow = start.row();
         int startCol = start.col();
