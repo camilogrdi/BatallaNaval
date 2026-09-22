@@ -1,7 +1,9 @@
 package org.batallanaval;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 public class SubmarineFleet implements Fleet {
 
@@ -52,6 +54,20 @@ public class SubmarineFleet implements Fleet {
             }
         }
         return null;        // REVISAR ESTO
+    }
+
+    @Override
+    public boolean ocuppiesAny(Set<Coordinate> positions) {
+        for (Ship s : ships) {
+            Set<Coordinate> shipPositions = s.getOcuppiedPositions();
+            
+            // false si no tienen nada en común
+            boolean ocuppiesOne = !Collections.disjoint(shipPositions, positions);
+            if (ocuppiesOne) {
+                return true;
+            }
+        }
+        return false;
     }
     
 }
