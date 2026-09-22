@@ -8,6 +8,8 @@ public interface Fleet {
 
     boolean contains(Ship ship);
 
+    boolean ocuppies(Coordinate position);
+
     boolean ocuppiesAny(Set<Coordinate> positions);
 
     boolean recordAttack(Coordinate position);

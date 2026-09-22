@@ -69,5 +69,18 @@ public class SubmarineFleet implements Fleet {
         }
         return false;
     }
+
+    @Override
+    public boolean ocuppies(Coordinate position) {
+        for (Ship s : ships) {
+            Set<Coordinate> positions = s.getOcuppiedPositions();
+
+            boolean ocuppies = positions.contains(position);
+            if (ocuppies) {
+                return true;
+            }
+        }
+        return false;
+    }
     
 }
