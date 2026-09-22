@@ -1,5 +1,5 @@
 package org.batallanaval;
 
 public interface FinishCriteria {
-    boolean checkForWinner();
+    boolean isLoser(Fleet fleet);
 }
