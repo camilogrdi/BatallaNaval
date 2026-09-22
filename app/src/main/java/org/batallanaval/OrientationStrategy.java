@@ -1,10 +1,10 @@
 package org.batallanaval;
 
-import java.util.List;
+import java.util.Set;
 
 /**
  * OrientationStrategy
  */
 public interface OrientationStrategy {
-    List<Coordinate> calculatePositions(Coordinate start, int size);
+    Set<Coordinate> calculatePositions(Coordinate start, int size);
 }
