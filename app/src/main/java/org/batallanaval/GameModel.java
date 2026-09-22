@@ -55,10 +55,7 @@ public class GameModel implements Subject {
         }
 
         Ship ship = activeFleet.getNextPendingShip();
-
         Set<Coordinate> positions = orientation.calculatePositions(position, ship.size());
-
-        // posiciones dentro del tablero
         if (!board.containsAll(positions)) {
             return false;
         }
@@ -77,5 +74,27 @@ public class GameModel implements Subject {
 
     private void changeTurn() {
         turnPlayerOne = turnPlayerOne ? false : true;
+    }
+
+    public boolean fireProjectile(Coordinate position) {
+        if (phase != GamePhase.PLAYING) {
+            throw new IllegalStateException("No se puede disparar proyectiles en una fase distinta a PLAYING");
+        }
+        if (!board.isValidPosition(position)) {
+            throw new IllegalArgumentException("Posición ilegal");
+        }
+
+        if (!fleetPlayerOne.ocuppies(position) || !fleetPlayerTwo.ocuppies(position)) {
+            //Agua
+            return false;
+        }
+
+        Fleet attackedFleet = turnPlayerOne ? fleetPlayerTwo : fleetPlayerOne;
+
+        attackedFleet.recordAttack(position);
+
+        changeTurn();
+        notifyObserver();
+        return true;
     }
 }
