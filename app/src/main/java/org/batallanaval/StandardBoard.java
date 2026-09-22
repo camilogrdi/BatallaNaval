@@ -8,7 +8,7 @@ public class StandardBoard implements Board {
     }
 
     @Override
-    public int gelColumns() {
+    public int getColumns() {
         return 10;
     }
 

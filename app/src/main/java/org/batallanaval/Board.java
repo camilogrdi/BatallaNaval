@@ -4,7 +4,7 @@ public interface Board {
     
     int getRows();
 
-    int gelColumns();
+    int getColumns();
 
     boolean isValidPosition(Coordinate position);
 
