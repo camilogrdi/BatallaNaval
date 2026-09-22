@@ -1,5 +1,7 @@
 package org.batallanaval;
 
+import java.util.Set;
+
 public interface Board {
     
     int getRows();
@@ -7,5 +9,7 @@ public interface Board {
     int getColumns();
 
     boolean isValidPosition(Coordinate position);
+
+    boolean containsAll(Set<Coordinate> positions);
 
 }
