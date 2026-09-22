@@ -1,0 +1,81 @@
+package org.batallanaval;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+public class GameModel implements Subject {
+    
+    private Board board;
+    private VersionFactory versionFactory;
+    private FinishCriteria finishCriteria;
+    private GamePhase phase;
+    private boolean turnPlayerOne;
+
+    private Fleet fleetPlayerOne;
+    private Fleet fleetPlayerTwo;
+
+    private List<Observer> observers;
+
+
+    public GameModel(Board board, VersionFactory versionFactory) {
+        this.board = board;
+        this.versionFactory = versionFactory;
+        this.finishCriteria = this.versionFactory.createFinishCriteria();
+        this.fleetPlayerOne = this.versionFactory.createFleet();
+        this.fleetPlayerTwo = this.versionFactory.createFleet();
+        this.phase = GamePhase.SETUP;
+        this.turnPlayerOne = true;
+        this.observers = new ArrayList<>();
+    }
+
+
+    @Override
+    public void registerObserver(Observer o) {
+        this.observers.add(o);
+    }
+
+
+    @Override
+    public void notifyObserver() {
+        for (Observer o : observers) {
+            o.update();
+        }
+    }
+
+    public boolean placeShip(Coordinate position, OrientationStrategy orientation) {
+        if (phase != GamePhase.SETUP) {
+            throw new IllegalStateException("No se puede posicionar un barco en una fase distinta a SETUP");
+        }
+
+        Fleet activeFleet = turnPlayerOne ? fleetPlayerOne : fleetPlayerTwo;
+
+        if (!activeFleet.hasPendingShips()) {
+            return false;
+        }
+
+        Ship ship = activeFleet.getNextPendingShip();
+
+        Set<Coordinate> positions = orientation.calculatePositions(position, ship.size());
+
+        // posiciones dentro del tablero
+        if (!board.containsAll(positions)) {
+            return false;
+        }
+
+        // colisiones
+        if (fleetPlayerOne.ocuppiesAny(positions) || fleetPlayerTwo.ocuppiesAny(positions)) {
+            return false;
+        }
+
+        ship.setPositions(positions);
+
+        changeTurn();
+        notifyObserver();
+        return true;
+    }
+
+    private void changeTurn() {
+        turnPlayerOne = turnPlayerOne ? false : true;
+    }
+}
