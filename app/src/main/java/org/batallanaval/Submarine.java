@@ -1,7 +1,6 @@
 package org.batallanaval;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class Submarine implements Ship {
@@ -35,8 +34,8 @@ public class Submarine implements Ship {
     }
 
     @Override
-    public List<Coordinate> getOcuppiedPositions() {
-        return this.getOcuppiedPositions();
+    public Set<Coordinate> getOcuppiedPositions() {
+        return this.ocuppiedPositions;
     }
 
     @Override

@@ -1,12 +1,12 @@
 package org.batallanaval;
 
-import java.util.List;
+import java.util.Set;
 
 public interface Ship {
     int size();
     String description();
     String piece();
-    List<Coordinate> getOcuppiedPositions();
+    Set<Coordinate> getOcuppiedPositions();
 
     void setPositions(Coordinate start, OrientationStrategy orientation);
 
