@@ -8,7 +8,7 @@ public interface Ship {
     String piece();
     Set<Coordinate> getOcuppiedPositions();
 
-    void setPositions(Coordinate start, OrientationStrategy orientation);
+    void setPositions(Set<Coordinate> positions);
 
     boolean recordHit(Coordinate position);
 

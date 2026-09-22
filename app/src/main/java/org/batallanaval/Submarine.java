@@ -14,8 +14,8 @@ public class Submarine implements Ship {
     }
 
     @Override
-    public void setPositions(Coordinate start, OrientationStrategy orientation) {
-        this.ocuppiedPositions.addAll(orientation.calculatePositions(start, this.size()));
+    public void setPositions(Set<Coordinate> positions) {
+        this.ocuppiedPositions = positions;
     }
 
     @Override
