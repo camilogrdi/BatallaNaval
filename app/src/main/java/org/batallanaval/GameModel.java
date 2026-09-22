@@ -67,6 +67,11 @@ public class GameModel implements Subject {
 
         ship.setPositions(positions);
 
+        // no más barcos para posicionar
+        if (!fleetPlayerOne.hasPendingShips() && !fleetPlayerTwo.hasPendingShips()) {
+            phase = GamePhase.PLAYING;
+        }
+
         changeTurn();
         notifyObserver();
         return true;
@@ -92,8 +97,12 @@ public class GameModel implements Subject {
         Fleet attackedFleet = turnPlayerOne ? fleetPlayerTwo : fleetPlayerOne;
 
         attackedFleet.recordAttack(position);
+        if (finishCriteria.isLoser(attackedFleet)) {
+            phase = GamePhase.FINISHED;
+        } else {
+            changeTurn();
+        }
 
-        changeTurn();
         notifyObserver();
         return true;
     }
