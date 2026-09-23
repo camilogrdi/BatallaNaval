@@ -34,7 +34,11 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = 'org.example.App'
+    mainClass = 'org.batallanaval.Main'
+}
+
+tasks.named('run') {
+    standardInput = System.in
 }
 
 tasks.named('test') {
