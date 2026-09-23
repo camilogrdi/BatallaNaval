@@ -43,6 +43,14 @@ public class GameModel implements Subject {
         }
     }
 
+    public GamePhase getPhase() {
+        return this.phase;
+    }
+
+    public boolean isTurnPlayerOne() {
+        return this.turnPlayerOne;
+    }
+
     public boolean placeShip(Coordinate position, OrientationStrategy orientation) {
         if (phase != GamePhase.SETUP) {
             throw new IllegalStateException("No se puede posicionar un barco en una fase distinta a SETUP");
