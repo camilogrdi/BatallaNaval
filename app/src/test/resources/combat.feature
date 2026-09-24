@@ -18,3 +18,17 @@ Scenario: Disparo que no impacta un objetivo
     When El jugador 1 dispara a la posición A5
     Then El modelo descarta un impacto
     And Pasa a ser turno del jugador 2
+    And El tablero queda en el siguiente estado
+
+    """
+    -- -- -- -- WW -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- B2 -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    """
