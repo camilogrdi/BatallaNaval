@@ -99,6 +99,7 @@ public class GameModel implements Subject {
 
         if (!fleetPlayerOne.ocuppies(position) || !fleetPlayerTwo.ocuppies(position)) {
             //Agua
+            changeTurn();
             return false;
         }
 
