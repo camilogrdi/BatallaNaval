@@ -5,14 +5,14 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-public class SubmarineFleet implements Fleet {
+public class BoatFleet implements Fleet {
 
     private List<Ship> ships;
 
-    public SubmarineFleet() {
+    public BoatFleet() {
         this.ships = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
-            ships.add(new Submarine());
+            ships.add(new Boat());
         }
     }
 

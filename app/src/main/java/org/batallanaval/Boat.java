@@ -3,12 +3,12 @@ package org.batallanaval;
 import java.util.HashSet;
 import java.util.Set;
 
-public class Submarine implements Ship {
+public class Boat implements Ship {
 
     private Set<Coordinate> ocuppiedPositions;
     private Set<Coordinate> damagedParts;
 
-    public Submarine() {
+    public Boat() {
         this.ocuppiedPositions = new HashSet<>();
         this.damagedParts = new HashSet<>();
     }
