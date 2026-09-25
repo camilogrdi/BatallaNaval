@@ -100,16 +100,16 @@ public class GameModel implements Subject {
             throw new IllegalArgumentException("Posición ilegal");
         }
 
-        if (!fleetPlayerOne.ocuppies(position) || !fleetPlayerTwo.ocuppies(position)) {
-            //Agua
+        Fleet attackedFleet = turnPlayerOne ? fleetPlayerTwo : fleetPlayerOne;
+
+        boolean hit = attackedFleet.recordAttack(position);
+        
+        if (!hit) {
             this.missedShots.add(position);
             changeTurn();
             return false;
         }
 
-        Fleet attackedFleet = turnPlayerOne ? fleetPlayerTwo : fleetPlayerOne;
-
-        attackedFleet.recordAttack(position);
         if (finishCriteria.isLoser(attackedFleet)) {
             phase = GamePhase.FINISHED;
         } else {
@@ -142,5 +142,13 @@ public class GameModel implements Subject {
 
     public int cantShipsLeftPlayerTwo() {
         return fleetPlayerTwo.cantShipsSetup();
+    }
+
+    public boolean sunkIn(Coordinate position) {
+        return (fleetPlayerOne.sunkIn(position) || fleetPlayerTwo.sunkIn(position));
+    }
+
+    void forcePlayingPhaseForTesting() {
+        this.phase = GamePhase.PLAYING;
     }
 }
