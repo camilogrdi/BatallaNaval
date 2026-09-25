@@ -8,7 +8,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-public class BoatCombatSteps {
+public class BoatCombatStepsScenarioOne {
 
     GameModel model = new GameModel(new StandardBoard(), new FirstVersion());
     Coordinate e5 = new Coordinate(4, 4);
@@ -53,5 +53,7 @@ public class BoatCombatSteps {
     public void el_tablero_queda_en_el_siguiente_estado(String docString) {
         assertEquals(docString, TestHelper.generarStringDesdeModelo(model));
     }
+
+
 
 }
