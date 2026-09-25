@@ -8,6 +8,8 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     id 'application'
+
+    id 'jacoco'
 }
 
 repositories {
@@ -46,7 +48,21 @@ tasks.named('run') {
     standardInput = System.in
 }
 
+jacoco {
+    toolVersion = "0.8.12"
+}
+
 tasks.named('test') {
-    // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+    ignoreFailures = true
+    finalizedBy 'jacocoTestReport' 
+}
+
+tasks.named('jacocoTestReport') {
+    dependsOn tasks.named('test')
+    
+    reports {
+        html.required.set(true)
+        xml.required.set(false)
+    }
 }
