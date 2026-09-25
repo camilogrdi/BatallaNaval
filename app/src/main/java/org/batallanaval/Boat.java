@@ -39,12 +39,8 @@ public class Boat implements Ship {
     }
 
     @Override
-    public boolean recordHit(Coordinate position) {
-        if (this.ocuppiedPositions.contains(position)) {
-            this.damagedParts.add(position);
-            return true;
-        }
-        return false;
+    public void recordHit(Coordinate position) {
+        this.damagedParts.add(position);
     }
 
     @Override

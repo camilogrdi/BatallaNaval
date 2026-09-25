@@ -21,4 +21,6 @@ public interface Fleet {
     Ship getNextPendingShip();
 
     int cantShipsSetup();
+
+    boolean sunkIn(Coordinate position);
 }

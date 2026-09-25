@@ -15,7 +15,7 @@ public interface Ship {
 
     void setPositions(Set<Coordinate> positions);
 
-    boolean recordHit(Coordinate position);
+    void recordHit(Coordinate position);
 
     boolean isSunk();
 

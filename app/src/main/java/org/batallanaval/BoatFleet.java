@@ -107,5 +107,17 @@ public class BoatFleet implements Fleet {
         }
         return cant;
     }
+
+    @Override
+    public boolean sunkIn(Coordinate position) {
+        for (Ship s : ships) {
+            if (s.getOcuppiedPositions().contains(position)) {
+                if (s.getDamagedPositions().size() == s.size()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
     
 }
