@@ -19,4 +19,6 @@ public interface Fleet {
     boolean hasPendingShips();
 
     Ship getNextPendingShip();
+
+    int cantShipsSetup();
 }

@@ -96,5 +96,16 @@ public class BoatFleet implements Fleet {
         }
         return false;
     }
+
+    @Override
+    public int cantShipsSetup() {
+        int cant = 0;
+        
+        for (Ship s : ships) {
+            if (s.isPlaced()) 
+                cant ++;
+        }
+        return cant;
+    }
     
 }

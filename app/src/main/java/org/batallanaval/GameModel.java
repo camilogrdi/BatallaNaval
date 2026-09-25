@@ -135,4 +135,12 @@ public class GameModel implements Subject {
     public boolean playerTwoShipIn(Coordinate position) {
         return fleetPlayerTwo.ocuppies(position);
     }
+
+    public int cantShipsLeftPlayerOne() {
+        return fleetPlayerOne.cantShipsSetup();
+    }
+
+    public int cantShipsLeftPlayerTwo() {
+        return fleetPlayerTwo.cantShipsSetup();
+    }
 }
