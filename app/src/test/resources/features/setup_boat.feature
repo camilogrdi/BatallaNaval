@@ -33,7 +33,7 @@ Scenario: Colocar barco válido
     
 
 Scenario: Intentar superponer barcos
-    Given Un tablero del juego en el estado
+    Given Un tablero de juego en el estado
     """
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
