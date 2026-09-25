@@ -26,7 +26,7 @@ public class TestHelper {
                     continue;
                 }
 
-                Coordinate inicio = new Coordinate(x, y);
+                Coordinate inicio = new Coordinate(y, x);
                 OrientationStrategy estrategia;
 
                 if (x + 1 < ancho && grilla[y][x + 1].equals(simbolo)) {
@@ -64,7 +64,7 @@ public class TestHelper {
     
     for (int y = 0; y < alto; y++) {
         for (int x = 0; x < ancho; x++) {
-            Coordinate coord = new Coordinate(x, y);
+            Coordinate coord = new Coordinate(y, x);
             
             if (modelo.missedShotIn(coord)) { // Agua impactada
                 builder.append("WW");
