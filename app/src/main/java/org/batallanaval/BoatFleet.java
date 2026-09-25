@@ -83,5 +83,18 @@ public class BoatFleet implements Fleet {
         }
         return false;
     }
+
+    @Override
+    public boolean hasHit(Coordinate position) {
+        for (Ship s : ships) {
+            Set<Coordinate> damagedPositions = s.getDamagedPositions();
+
+            boolean match = damagedPositions.contains(position);
+            if (match) {
+                return true;
+            }
+        }
+        return false;
+    }
     
 }

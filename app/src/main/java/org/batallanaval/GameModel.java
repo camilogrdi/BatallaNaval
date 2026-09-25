@@ -1,6 +1,7 @@
 package org.batallanaval;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -11,6 +12,7 @@ public class GameModel implements Subject {
     private FinishCriteria finishCriteria;
     private GamePhase phase;
     private boolean turnPlayerOne;
+    private Set<Coordinate> missedShots;
 
     private Fleet fleetPlayerOne;
     private Fleet fleetPlayerTwo;
@@ -26,6 +28,7 @@ public class GameModel implements Subject {
         this.fleetPlayerTwo = this.versionFactory.createFleet();
         this.phase = GamePhase.SETUP;
         this.turnPlayerOne = true;
+        this.missedShots = new HashSet<>();
         this.observers = new ArrayList<>();
     }
 
@@ -99,6 +102,7 @@ public class GameModel implements Subject {
 
         if (!fleetPlayerOne.ocuppies(position) || !fleetPlayerTwo.ocuppies(position)) {
             //Agua
+            this.missedShots.add(position);
             changeTurn();
             return false;
         }
@@ -114,5 +118,21 @@ public class GameModel implements Subject {
 
         notifyObserver();
         return true;
+    }
+
+    public boolean missedShotIn(Coordinate position) {
+        return missedShots.contains(position);
+    }
+
+    public boolean hitIn(Coordinate position) {
+        return fleetPlayerOne.hasHit(position) || fleetPlayerTwo.hasHit(position);
+    }
+
+    public boolean playerOneShipIn(Coordinate position) {
+        return fleetPlayerOne.ocuppies(position);
+    }
+
+    public boolean playerTwoShipIn(Coordinate position) {
+        return fleetPlayerTwo.ocuppies(position);
     }
 }

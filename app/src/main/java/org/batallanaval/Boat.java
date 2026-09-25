@@ -56,5 +56,10 @@ public class Boat implements Ship {
     public boolean isPlaced() {
         return !ocuppiedPositions.isEmpty();
     }
+
+    @Override
+    public Set<Coordinate> getDamagedPositions() {
+        return this.damagedParts;    
+    }
     
 }

@@ -14,6 +14,8 @@ public interface Fleet {
 
     boolean recordAttack(Coordinate position);
 
+    boolean hasHit(Coordinate position);
+
     boolean hasPendingShips();
 
     Ship getNextPendingShip();

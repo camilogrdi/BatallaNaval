@@ -55,8 +55,13 @@ public class GameController {
             Coordinate targetPosition = InputParser.parseCoordinate(inputCoordinate);
             
             // El modelo procesa el disparo y avanza el turno si fue válido
-            // boolean impacto = model.procesarDisparo(targetPosition);
+            boolean impacto = model.fireProjectile(targetPosition);
             
+            if (impacto) {
+                view.showMessage("Impacto!");
+            } else {
+                view.showMessage("Agua!");
+            }
         } catch (IllegalArgumentException e) {
             view.showError(e.getMessage());
         }
