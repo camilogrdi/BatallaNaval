@@ -1,7 +1,7 @@
 Feature: Preparación de la flota de barcos
 
 Scenario: Colocar barco válido
-    Given Un tablero del juego en el estado
+    Given Un tablero del juego en el estado:
     """
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
@@ -15,8 +15,8 @@ Scenario: Colocar barco válido
     -- -- -- -- -- -- -- -- -- --
     """
 
-    When el jugador intenta colocar un barco horizontalmente en la posicion E5
-    Then la posición es válida
+    When el jugador "uno" intenta colocar un barco "horizontalmente" en la posición "E5"
+    Then el modelo confirma la posición "E5" como válida
     And el estado del tablero es el siguiente
     """
     -- -- -- -- -- -- -- -- -- --
@@ -33,7 +33,7 @@ Scenario: Colocar barco válido
     
 
 Scenario: Intentar superponer barcos
-    Given Un tablero de juego en el estado
+    Given Un tablero del juego en el estado:
     """
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
@@ -47,6 +47,6 @@ Scenario: Intentar superponer barcos
     -- -- -- -- -- -- -- -- -- --
     """
 
-    When el jugador intenta colocar un barco horizontalmente en la posicion E4
-    Then el modelo rechaza la posición por colisión
-    And el barco no se descuenta de la flota pendiente a ubicar
+    When el jugador "dos" intenta colocar un barco "horizontalmente" en la posición "E4"
+    Then el modelo rechaza la posición "E5" por colisión
+    And el barco no se descuenta de la flota del jugador "dos"
