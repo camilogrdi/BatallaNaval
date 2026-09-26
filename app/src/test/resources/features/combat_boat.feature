@@ -1,9 +1,7 @@
 Feature: Combate entre barcos
 
 Scenario: Disparo que no impacta un objetivo
-    Given que el juego se encuentra en la fase de PLAYING
-    And es el turno del jugador uno
-    And Un tablero del juego con un barco del jugador uno en la posición E5 y un barco del jugador dos en la posición E8
+    Given Un tablero del juego con un barco del jugador uno en la posición E5 y un barco del jugador dos en la posición E8
     """
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
@@ -16,11 +14,13 @@ Scenario: Disparo que no impacta un objetivo
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     """
+    And que el juego se encuentra en la fase de PLAYING
+    And es turno del jugador uno
 
     When El jugador uno dispara a la posición A5
-    Then El modelo descarta un impacto
-    And Pasa a ser turno del jugador dos
-    And El tablero queda en el siguiente estado
+    Then El modelo descarta impacto
+    And Pasa a ser turno de jugador dos
+    And El tablero queda con en el siguiente estado
 
     """
     -- -- -- -- WW -- -- -- -- --
