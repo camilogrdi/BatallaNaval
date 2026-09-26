@@ -1,7 +1,7 @@
 Feature: Combate entre barcos
 
 Scenario: Disparo que no impacta un objetivo
-    Given Un tablero del juego con un barco del jugador uno en la posición E5 y un barco del jugador dos en la posición E8
+    Given Un tablero del juego con el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
@@ -14,13 +14,13 @@ Scenario: Disparo que no impacta un objetivo
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     """
-    And que el juego se encuentra en la fase de PLAYING
-    And es turno del jugador uno
+    And el juego se encuentra en fase de PLAYING
+    And es el turno del jugador "uno"
 
-    When El jugador uno dispara a la posición A5
-    Then El modelo descarta impacto
-    And Pasa a ser turno de jugador dos
-    And El tablero queda con en el siguiente estado
+    When el jugador "uno" dispara a la posición "A5"
+    Then el modelo descarta el impacto en la posición "A5"
+    And pasa a ser turno del jugador "dos"
+    And el tablero queda en el siguiente estado:
 
     """
     -- -- -- -- WW -- -- -- -- --
@@ -36,7 +36,7 @@ Scenario: Disparo que no impacta un objetivo
     """
 
 Scenario: Disparo que impacta un objetivo
-    Given un tablero del juego con dos barcos del jugador uno en posiciones E3 y E7 y dos barco del jugador dos en la posición E5 y E9
+    Given Un tablero del juego con el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
@@ -49,14 +49,14 @@ Scenario: Disparo que impacta un objetivo
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     """
-    And que el juego se encuentra en fase de PLAYING
-    And es el turno del jugador uno
+    And el juego se encuentra en fase de PLAYING
+    And es el turno del jugador "uno"
 
-    When el jugador uno dispara a la posición E5
-    Then el modelo confirma el impacto
-    And el barco del jugador dos se hunde
-    And pasa a ser turno del jugador dos
-    And el tablero queda en el siguiente estado
+    When el jugador "uno" dispara a la posición "E5"
+    Then el modelo confirma el impacto en la posición "E5"
+    And el barco del jugador "dos" se hunde en la posición "E5"
+    And pasa a ser turno del jugador "dos"
+    And el tablero queda en el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
@@ -71,7 +71,7 @@ Scenario: Disparo que impacta un objetivo
     """
 
 Scenario: Disparo que impacta un objetivo y gana el juego
-    Given Un tablero del juego con un barco del jugador dos en la posición E5 y un barco del jugador uno en la posición E3
+    Given Un tablero del juego con el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
@@ -85,10 +85,10 @@ Scenario: Disparo que impacta un objetivo y gana el juego
     -- -- -- -- -- -- -- -- -- --
     """
     And el juego se encuentra en fase de PLAYING
-    And turno del jugador uno
+    And es el turno del jugador "uno"
 
-    When El jugador uno dispara a la posición E5
-    Then el modelo confirma un impacto
-    And el barco de jugador dos se hunde
-    And el juego termina con el jugador uno como ganador
+    When el jugador "uno" dispara a la posición "E5"
+    Then el modelo confirma el impacto en la posición "E5"
+    And el barco del jugador "dos" se hunde en la posición "E5"
+    And el juego termina con el jugador "uno" como ganador
     And el juego pasa a la fase FINISHED
