@@ -2,7 +2,9 @@ package org.batallanaval;
 
 public enum ShipType {
     BOAT(1, "Barco", "B"),
-    CRUISE(2, "Crucero", "C");
+    CRUISE(2, "Crucero", "C"),
+    SUBMARINE(3, "Submarino", "S"),
+    CAPITAL(4, "Capital", "C");
 
     public final int size;
     public final String description;
