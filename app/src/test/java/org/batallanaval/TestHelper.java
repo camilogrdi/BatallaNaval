@@ -1,93 +1,81 @@
 package org.batallanaval;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 public class TestHelper {
 
-    public static void configurarTableroDesdeString(GameModel modelo, String dibujo) {
-        String[] filas = dibujo.trim().split("\n");
-        int alto = filas.length;
-        int ancho = filas[0].trim().split("\\s+").length;
-        
-        String[][] grilla = new String[alto][ancho];
-        for (int y = 0; y < alto; y++) {
-            grilla[y] = filas[y].trim().split("\\s+");
+    public static void configurarTableroDesdeString(GameModel model, String docString) {
+        Map<String, List<Coordinate>> barcosEncontrados = new HashMap<>();
+        String[] lineas = docString.trim().split("\n");
+
+        for (int row = 0; row < lineas.length; row++) {
+            String[] celdas = lineas[row].trim().split("\\s+"); 
+            for (int col = 0; col < celdas.length; col++) {
+                String simbolo = celdas[col];
+                if (!simbolo.equals("--") && !simbolo.equals("WW") && !simbolo.equals("HH")) {
+                    barcosEncontrados.putIfAbsent(simbolo, new ArrayList<>());
+                    barcosEncontrados.get(simbolo).add(new Coordinate(row, col));
+                }
+            }
         }
 
-        boolean[][] procesado = new boolean[alto][ancho];
+        String[] ordenDeColocacion = {
+            "B1", "B2", 
+            "C1", "C2", 
+            "S1", "S2", 
+            "A1", "A2"
+        };
 
-        for (int y = 0; y < alto; y++) {
-            for (int x = 0; x < ancho; x++) {
-                
-                if (procesado[y][x]) continue;
-
-                String simbolo = grilla[y][x];
-                
-                if (simbolo.equals("--") || simbolo.equals("WW") || simbolo.equals("HH")) {
-                    procesado[y][x] = true;
-                    continue;
-                }
-
-                Coordinate inicio = new Coordinate(y, x);
-                OrientationStrategy estrategia;
-
-                if (x + 1 < ancho && grilla[y][x + 1].equals(simbolo)) {
-                    estrategia = new HorizontalStrategy();
-                    
-                    int cursorX = x;
-                    while (cursorX < ancho && grilla[y][cursorX].equals(simbolo)) {
-                        procesado[y][cursorX] = true;
-                        cursorX++;
-                    }
-                } 
-                else if (y + 1 < alto && grilla[y + 1][x].equals(simbolo)) {
-                    estrategia = new VerticalStrategy();
-                    
-                    int cursorY = y;
-                    while (cursorY < alto && grilla[cursorY][x].equals(simbolo)) {
-                        procesado[cursorY][x] = true;
-                        cursorY++;
-                    }
-                } 
-                else {
-                    estrategia = new HorizontalStrategy(); // Por defecto
-                    procesado[y][x] = true;
-                }
-
-                modelo.placeShip(inicio, estrategia);
+        for (String simbolo : ordenDeColocacion) {
+            if (!barcosEncontrados.containsKey(simbolo)) {
+                continue; 
             }
+
+            List<Coordinate> coords = barcosEncontrados.get(simbolo);
+
+            coords.sort(Comparator.comparingInt(Coordinate::row)
+                                .thenComparingInt(Coordinate::col));
+            Coordinate origen = coords.get(0);
+
+            OrientationStrategy estrategia;
+            if (coords.size() > 1 && coords.get(0).row() == coords.get(1).row()) {
+                estrategia = new HorizontalStrategy();
+            } else {
+                estrategia = new VerticalStrategy(); 
+            }
+
+            model.placeShip(origen, estrategia); 
         }
     }
 
-    public static String generarStringDesdeModelo(GameModel modelo) {
-    StringBuilder builder = new StringBuilder();
-    int alto = 10;
-    int ancho = 10;
-    
-    for (int y = 0; y < alto; y++) {
-        for (int x = 0; x < ancho; x++) {
-            Coordinate coord = new Coordinate(y, x);
-            
-            if (modelo.missedShotIn(coord)) { // Agua impactada
-                builder.append("WW");
-            } else if (modelo.hitIn(coord)) { // Barco dañado
-                builder.append("HH");
-            } else if (modelo.playerOneShipIn(coord)) { // Barco J1 sano
-                builder.append("B1");
-            } else if (modelo.playerTwoShipIn(coord)) { // Barco J2 sano
-                builder.append("B2");
-            } else { // Agua vacía
-                builder.append("--");
+    public static String generarStringDesdeModelo(GameModel model) {
+        StringBuilder sb = new StringBuilder();
+        int boardSize = 10;
+
+        for (int row = 0; row < boardSize; row++) {
+            for (int col = 0; col < boardSize; col++) {
+                Coordinate actual = new Coordinate(row, col);
+
+                if (model.missedShotIn(actual)) {
+                    sb.append("WW ");
+                } else if (model.sunkIn(actual)) {
+                    sb.append("HH ");
+                } else if (model.isOccupied(actual)) {
+                    String simbolo = model.getShipSymbolAt(actual); 
+                    sb.append(simbolo).append(" ");
+                } else {
+                    sb.append("-- ");
+                }
             }
-            
-            if (x < ancho - 1) {
-                builder.append(" ");
-            }
+            sb.setLength(sb.length() - 1);
+            sb.append("\n");
         }
-        if (y != alto-1)
-            builder.append("\n"); // Salto de línea al terminar la fila
+        return sb.toString().trim();
     }
-    
-    return builder.toString();
-}
 }
 
 
