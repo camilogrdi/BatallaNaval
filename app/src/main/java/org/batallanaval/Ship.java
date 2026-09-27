@@ -1,23 +1,44 @@
 package org.batallanaval;
 
+import java.util.HashSet;
 import java.util.Set;
 
-public interface Ship {
-    int size();
-    
-    String description();
-    
-    String piece();
-    
-    Set<Coordinate> getOcuppiedPositions();
+public class Ship {
 
-    Set<Coordinate> getDamagedPositions();
+    private ShipType type;
+    private Set<Coordinate> ocuppiedPositions = new HashSet<>();
+    private Set<Coordinate> damagedParts = new HashSet<>();
 
-    void setPositions(Set<Coordinate> positions);
+    public Ship(ShipType type) {
+        this.type = type;
+    }
 
-    void recordHit(Coordinate position);
+    public int size() { return type.size; }
+    public String description() { return type.description; }
+    public String piece() { return type.piece; }
 
-    boolean isSunk();
+    public void setPositions(Set<Coordinate> positions) {
+        this.ocuppiedPositions = positions;
+    }
 
-    boolean isPlaced();
+    public Set<Coordinate> getOcuppiedPositions() {
+        return this.ocuppiedPositions;
+    }
+
+    public void recordHit(Coordinate position) {
+        this.damagedParts.add(position);
+    }
+
+    public boolean isSunk() {
+        return ocuppiedPositions.size() == damagedParts.size();
+    }
+
+    public boolean isPlaced() {
+        return !ocuppiedPositions.isEmpty();
+    }
+
+    public Set<Coordinate> getDamagedPositions() {
+        return this.damagedParts;    
+    }
+
 }
