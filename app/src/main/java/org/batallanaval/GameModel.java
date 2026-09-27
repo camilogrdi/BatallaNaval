@@ -9,35 +9,26 @@ public class GameModel implements Subject {
     
     private Board board;
     private VersionFactory versionFactory;
-    private FinishCriteria finishCriteria;
-    private GamePhase phase;
-    private boolean turnPlayerOne;
-    private Set<Coordinate> missedShots;
+    private FinishCriteria finishCriteria = this.versionFactory.createFinishCriteria();
+    private GamePhase phase = GamePhase.SETUP;
+    private boolean turnPlayerOne = true;
+    private Set<Coordinate> missedShots = new HashSet<>();
 
-    private Fleet fleetPlayerOne;
-    private Fleet fleetPlayerTwo;
+    private Fleet fleetPlayerOne = this.versionFactory.createFleet();
+    private Fleet fleetPlayerTwo = this.versionFactory.createFleet();
 
-    private List<Observer> observers;
+    private List<Observer> observers = new ArrayList<>();
 
 
     public GameModel(Board board, VersionFactory versionFactory) {
         this.board = board;
         this.versionFactory = versionFactory;
-        this.finishCriteria = this.versionFactory.createFinishCriteria();
-        this.fleetPlayerOne = this.versionFactory.createFleet();
-        this.fleetPlayerTwo = this.versionFactory.createFleet();
-        this.phase = GamePhase.SETUP;
-        this.turnPlayerOne = true;
-        this.missedShots = new HashSet<>();
-        this.observers = new ArrayList<>();
     }
-
 
     @Override
     public void registerObserver(Observer o) {
         this.observers.add(o);
     }
-
 
     @Override
     public void notifyObserver() {
