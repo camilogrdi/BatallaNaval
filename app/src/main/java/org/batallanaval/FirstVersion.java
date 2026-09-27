@@ -4,7 +4,7 @@ public class FirstVersion implements VersionFactory {
 
     @Override
     public Fleet createFleet() {
-        return new BoatFleet();
+        return new Fleet(FleetType.BOAT_ONLY);
     }
 
     @Override
