@@ -4,14 +4,24 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class BoatCombatSteps {
 
-    GameModel model = new GameModel(new StandardBoard(), new FirstVersion());
-    
+    GameModel model;
+
+    @Before("@version_uno")
+    public void setupVersionUno() {
+        model = new GameModel(new StandardBoard(), new FirstVersion());
+    }
+
+    @Before("@version_dos")
+    public void setupVersionDos() {
+        model = new GameModel(new StandardBoard(), new SecondVersion());
+    }
 
     @Given("el juego se encuentra en fase de PLAYING")
     public void el_juego_se_encuentra_en_fase_de_playing() {

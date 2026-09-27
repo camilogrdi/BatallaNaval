@@ -1,3 +1,4 @@
+@version_uno
 Feature: Combate entre barcos
 
 Scenario: Disparo que no impacta un objetivo
@@ -42,7 +43,7 @@ Scenario: Disparo que impacta un objetivo
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
-    -- -- B1 -- B2 -- B1 -- B2 --
+    -- -- B1 -- B2 -- C1 -- C2 --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
