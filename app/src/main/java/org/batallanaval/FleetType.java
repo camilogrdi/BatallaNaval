@@ -9,6 +9,13 @@ public enum FleetType {
         ShipType.BOAT,
         ShipType.BOAT,
         ShipType.BOAT
+    )),
+
+    STANDARD(List.of(
+        ShipType.BOAT,
+        ShipType.CRUISE,
+        ShipType.SUBMARINE,
+        ShipType.CAPITAL
     ));
 
     public final List<ShipType> initialFleet;
