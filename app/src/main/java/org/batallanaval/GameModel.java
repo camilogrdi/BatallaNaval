@@ -8,21 +8,22 @@ import java.util.Set;
 public class GameModel implements Subject {
     
     private Board board;
-    private VersionFactory versionFactory;
-    private FinishCriteria finishCriteria = this.versionFactory.createFinishCriteria();
+    private FinishCriteria finishCriteria;
     private GamePhase phase = GamePhase.SETUP;
     private boolean turnPlayerOne = true;
     private Set<Coordinate> missedShots = new HashSet<>();
 
-    private Fleet fleetPlayerOne = this.versionFactory.createFleet();
-    private Fleet fleetPlayerTwo = this.versionFactory.createFleet();
+    private Fleet fleetPlayerOne;
+    private Fleet fleetPlayerTwo;
 
     private List<Observer> observers = new ArrayList<>();
 
 
     public GameModel(Board board, VersionFactory versionFactory) {
         this.board = board;
-        this.versionFactory = versionFactory;
+        this.finishCriteria = versionFactory.createFinishCriteria();
+        this.fleetPlayerOne = versionFactory.createFleet();
+        this.fleetPlayerTwo = versionFactory.createFleet();
     }
 
     @Override
