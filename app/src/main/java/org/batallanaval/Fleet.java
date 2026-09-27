@@ -1,26 +1,112 @@
 package org.batallanaval;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-public interface Fleet {
-    List<Ship> getShips();
+public class Fleet {
+    
+    private List<Ship> ships = new ArrayList<>();
 
-    boolean contains(Ship ship);
+    public Fleet(FleetType type) {
+        for (ShipType st : type.initialFleet) {
+            ships.add(new Ship(st));
+        }
+    }
 
-    boolean ocuppies(Coordinate position);
+    public List<Ship> getShips() {
+        List<Ship> clone = new ArrayList<>(ships);
+        return clone;
+    }
 
-    boolean ocuppiesAny(Set<Coordinate> positions);
+    public boolean contains(Ship ship) {
+        return ships.contains(ship);
+    }
 
-    boolean recordAttack(Coordinate position);
+    public boolean recordAttack(Coordinate position) {
+        for (Ship s : this.ships) {
+            if (s.getOcuppiedPositions().contains(position)) {
+                s.recordHit(position);
+                return true;
+            }
+        }
+        return false;
+    }
 
-    boolean hasHit(Coordinate position);
+    public boolean hasPendingShips() {
+        for (Ship s : ships) {
+            if (!s.isPlaced()) 
+                return true;
+        }
+        return false;
+    }
 
-    boolean hasPendingShips();
+    public Ship getNextPendingShip() {
+        for (Ship s : ships) {
+            if (!s.isPlaced()) {
+                return s;
+            }
+        }
+        return null;        // REVISAR ESTO
+    }
 
-    Ship getNextPendingShip();
+    public boolean ocuppiesAny(Set<Coordinate> positions) {
+        for (Ship s : ships) {
+            Set<Coordinate> shipPositions = s.getOcuppiedPositions();
+            
+            // false si no tienen nada en común
+            boolean ocuppiesOne = !Collections.disjoint(shipPositions, positions);
+            if (ocuppiesOne) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    int cantShipsSetup();
+    public boolean ocuppies(Coordinate position) {
+        for (Ship s : ships) {
+            Set<Coordinate> positions = s.getOcuppiedPositions();
 
-    boolean sunkIn(Coordinate position);
+            boolean ocuppies = positions.contains(position);
+            if (ocuppies) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean hasHit(Coordinate position) {
+        for (Ship s : ships) {
+            Set<Coordinate> damagedPositions = s.getDamagedPositions();
+
+            boolean match = damagedPositions.contains(position);
+            if (match) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int cantShipsSetup() {
+        int cant = 0;
+        
+        for (Ship s : ships) {
+            if (s.isPlaced()) 
+                cant ++;
+        }
+        return cant;
+    }
+
+    public boolean sunkIn(Coordinate position) {
+        for (Ship s : ships) {
+            if (s.getOcuppiedPositions().contains(position)) {
+                if (s.getDamagedPositions().size() == s.size()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
 }
