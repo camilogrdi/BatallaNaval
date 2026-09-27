@@ -136,6 +136,34 @@ public class GameModel implements Subject {
         return fleetPlayerTwo.ocuppies(position);
     }
 
+    public boolean isOccupied(Coordinate position) {
+        return playerOneShipIn(position) || playerTwoShipIn(position);
+    }
+
+    public String getShipSymbolAt(Coordinate position) {
+        String symbol = "";
+        if (playerOneShipIn(position)) {
+            List<Ship> ships = fleetPlayerOne.getShips();
+            for (Ship s : ships) {
+                if (s.getDamagedPositions().contains(position)) {
+                    symbol = "X2";
+                } else if (s.getOcuppiedPositions().contains(position)) {
+                    symbol = s.piece() + "1";
+                }
+            }
+        } else {
+            List<Ship> ships = fleetPlayerTwo.getShips();
+            for (Ship s : ships) {
+                if (s.getDamagedPositions().contains(position)) {
+                    symbol = "X1";
+                } else if (s.getOcuppiedPositions().contains(position)) {
+                    symbol = s.piece() + "2";
+                }
+            }
+        }
+        return symbol;
+    }
+
     public int cantShipsLeftPlayerOne() {
         return fleetPlayerOne.cantShipsSetup();
     }
