@@ -1,5 +1,5 @@
 @version_uno
-Feature: Combate entre barcos
+Feature: Combate de la primera versión del juego
 
 Scenario: Disparo que no impacta un objetivo
     Given Un tablero del juego con el siguiente estado:

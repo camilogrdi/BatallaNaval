@@ -1,5 +1,5 @@
 @version_dos
-Feature: Combate entre barcos de distintos tipos
+Feature: Combate de la segunda versión del juego
 
 Scenario: Disparo que hunde un crucero
     Given Un tablero del juego con el siguiente estado:
