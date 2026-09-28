@@ -23,6 +23,11 @@ public class CombatSteps {
         model = new GameModel(new StandardBoard(), new SecondVersion());
     }
 
+    @Before("@version_tres")
+    public void setupVersionTres() {
+        model = new GameModel(new StandardBoard(), new ThirdVersion());
+    }
+
     @Given("el juego se encuentra en fase de PLAYING")
     public void el_juego_se_encuentra_en_fase_de_playing() {
         model.forcePlayingPhaseForTesting();
