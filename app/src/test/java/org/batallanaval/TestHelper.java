@@ -2,53 +2,58 @@ package org.batallanaval;
 
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class TestHelper {
 
-    public static void configurarTableroDesdeString(GameModel model, String docString) {
-        Map<String, List<Coordinate>> barcosEncontrados = new HashMap<>();
-        String[] lineas = docString.trim().split("\n");
+    static class ShipCluster {
+        String simbolo;
+        Coordinate origen;
+        OrientationStrategy estrategia;
 
-        for (int row = 0; row < lineas.length; row++) {
-            String[] celdas = lineas[row].trim().split("\\s+"); 
-            for (int col = 0; col < celdas.length; col++) {
-                String simbolo = celdas[col];
-                if (!simbolo.equals("--") && !simbolo.equals("WW") && !simbolo.equals("HH")) {
-                    barcosEncontrados.putIfAbsent(simbolo, new ArrayList<>());
-                    barcosEncontrados.get(simbolo).add(new Coordinate(row, col));
+        public ShipCluster(String simbolo, Coordinate origen, OrientationStrategy estrategia) {
+            this.simbolo = simbolo;
+            this.origen = origen;
+            this.estrategia = estrategia;
+        }
+    }
+
+    public static void configurarTableroDesdeString(GameModel model, String docString) {
+        String[] lineas = docString.trim().split("\n");
+        int rows = lineas.length;
+        int cols = lineas[0].trim().split("\\s+").length;
+        String[][] matriz = new String[rows][cols];
+        boolean[][] visitado = new boolean[rows][cols];
+
+        for (int r = 0; r < rows; r++) {
+            matriz[r] = lineas[r].trim().split("\\s+");
+        }
+
+        List<ShipCluster> clustersEncontrados = new ArrayList<>();
+
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                String simbolo = matriz[r][c];
+                if (!simbolo.equals("--") && !simbolo.equals("WW") && !simbolo.equals("HH") && !visitado[r][c]) {
+                    List<Coordinate> casilleros = new ArrayList<>();
+                    explorarBarco(matriz, visitado, r, c, simbolo, casilleros);
+                    clustersEncontrados.add(analizarCluster(simbolo, casilleros));
                 }
             }
         }
 
         String[] ordenDeColocacion = {
-            "B1", "B2", 
-            "C1", "C2", 
-            "S1", "S2", 
+            "B1", "B2", "B1", "B2", "B1", "B2",
+            "C1", "C2",
+            "S1", "S2", "S1", "S2",
             "A1", "A2"
         };
 
-        for (String simbolo : ordenDeColocacion) {
-            if (!barcosEncontrados.containsKey(simbolo)) {
-                continue; 
+        for (String simboloEsperado : ordenDeColocacion) {
+            ShipCluster cluster = extraerPrimerCluster(clustersEncontrados, simboloEsperado);
+            if (cluster != null) {
+                model.placeShip(cluster.origen, cluster.estrategia);
             }
-
-            List<Coordinate> coords = barcosEncontrados.get(simbolo);
-
-            coords.sort(Comparator.comparingInt(Coordinate::row)
-                                .thenComparingInt(Coordinate::col));
-            Coordinate origen = coords.get(0);
-
-            OrientationStrategy estrategia;
-            if (coords.size() > 1 && coords.get(0).row() == coords.get(1).row()) {
-                estrategia = new HorizontalStrategy();
-            } else {
-                estrategia = new VerticalStrategy(); 
-            }
-
-            model.placeShip(origen, estrategia); 
         }
     }
 
@@ -75,6 +80,41 @@ public class TestHelper {
             sb.append("\n");
         }
         return sb.toString().trim();
+    }
+
+    private static void explorarBarco(String[][] matriz, boolean[][] visitado, int r, int c, String simboloBuscado, List<Coordinate> casilleros) {
+        if (r < 0 || r >= matriz.length || c < 0 || c >= matriz[0].length) return;
+        if (visitado[r][c] || !matriz[r][c].equals(simboloBuscado)) return;
+
+        visitado[r][c] = true;
+        casilleros.add(new Coordinate(r, c));
+
+        explorarBarco(matriz, visitado, r + 1, c, simboloBuscado, casilleros);
+        explorarBarco(matriz, visitado, r - 1, c, simboloBuscado, casilleros);
+        explorarBarco(matriz, visitado, r, c + 1, simboloBuscado, casilleros);
+        explorarBarco(matriz, visitado, r, c - 1, simboloBuscado, casilleros);
+    }
+
+    private static ShipCluster analizarCluster(String simbolo, List<Coordinate> casilleros) {
+        casilleros.sort(Comparator.comparingInt(Coordinate::row).thenComparingInt(Coordinate::col));
+        Coordinate origen = casilleros.get(0);
+        OrientationStrategy estrategia;
+        
+        if (casilleros.size() > 1 && casilleros.get(0).row() == casilleros.get(1).row()) {
+            estrategia = new HorizontalStrategy();
+        } else {
+            estrategia = new VerticalStrategy();
+        }
+        return new ShipCluster(simbolo, origen, estrategia);
+    }
+
+    private static ShipCluster extraerPrimerCluster(List<ShipCluster> clusters, String simbolo) {
+        for (int i = 0; i < clusters.size(); i++) {
+            if (clusters.get(i).simbolo.equals(simbolo)) {
+                return clusters.remove(i);
+            }
+        }
+        return null;
     }
 }
 
