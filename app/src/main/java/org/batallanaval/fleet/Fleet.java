@@ -20,8 +20,7 @@ public class Fleet {
     }
 
     public List<Ship> getShips() {
-        List<Ship> clone = new ArrayList<>(ships);
-        return clone;
+        return List.copyOf(ships);
     }
 
     public boolean contains(Ship ship) {
@@ -30,7 +29,7 @@ public class Fleet {
 
     public boolean recordAttack(Coordinate position) {
         for (Ship s : this.ships) {
-            if (s.getOcuppiedPositions().contains(position)) {
+            if (s.ocuppies(position)) {
                 s.recordHit(position);
                 return true;
             }
@@ -52,7 +51,7 @@ public class Fleet {
                 return s;
             }
         }
-        return null;
+        throw new IllegalStateException("Se intentó obtener un barco pendiente cuando ya no hay.");
     }
 
     public boolean ocuppiesAny(Set<Coordinate> positions) {
@@ -60,8 +59,8 @@ public class Fleet {
             Set<Coordinate> shipPositions = s.getOcuppiedPositions();
             
             // false si no tienen nada en común
-            boolean ocuppiesOne = !Collections.disjoint(shipPositions, positions);
-            if (ocuppiesOne) {
+            boolean ocuppiesAny = !Collections.disjoint(shipPositions, positions);
+            if (ocuppiesAny) {
                 return true;
             }
         }
@@ -70,22 +69,16 @@ public class Fleet {
 
     public boolean ocuppies(Coordinate position) {
         for (Ship s : ships) {
-            Set<Coordinate> positions = s.getOcuppiedPositions();
-
-            boolean ocuppies = positions.contains(position);
-            if (ocuppies) {
+            if (s.ocuppies(position)) {
                 return true;
             }
         }
         return false;
     }
 
-    public boolean hasHit(Coordinate position) {
+    public boolean hasHitIn(Coordinate position) {
         for (Ship s : ships) {
-            Set<Coordinate> damagedPositions = s.getDamagedPositions();
-
-            boolean match = damagedPositions.contains(position);
-            if (match) {
+            if (s.damagedIn(position)) {
                 return true;
             }
         }
@@ -104,10 +97,8 @@ public class Fleet {
 
     public boolean sunkIn(Coordinate position) {
         for (Ship s : ships) {
-            if (s.getOcuppiedPositions().contains(position)) {
-                if (s.getDamagedPositions().size() == s.size()) {
-                    return true;
-                }
+            if (s.ocuppies(position) && s.isSunk()) {
+                return true;
             }
         }
         return false;

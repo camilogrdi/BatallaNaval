@@ -25,7 +25,15 @@ public class Ship {
     }
 
     public Set<Coordinate> getOcuppiedPositions() {
-        return this.ocuppiedPositions;
+        return new HashSet<>(this.ocuppiedPositions);
+    }
+
+    public boolean ocuppies(Coordinate position) {
+        return this.ocuppiedPositions.contains(position);
+    }
+
+    public boolean damagedIn(Coordinate position) {
+        return this.damagedParts.contains(position);
     }
 
     public void recordHit(Coordinate position) {
@@ -38,10 +46,6 @@ public class Ship {
 
     public boolean isPlaced() {
         return !ocuppiedPositions.isEmpty();
-    }
-
-    public Set<Coordinate> getDamagedPositions() {
-        return this.damagedParts;    
     }
 
 }
