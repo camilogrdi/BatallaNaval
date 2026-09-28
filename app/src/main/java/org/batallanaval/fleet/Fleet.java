@@ -23,6 +23,13 @@ public class Fleet {
         return List.copyOf(ships);
     }
 
+    public Ship getShipAt(Coordinate position) {
+        for (Ship s : ships) {
+            if (s.ocuppies(position)) return s;
+        }
+        throw new IllegalArgumentException("No existe un barco en la posición solicitada");
+    }
+
     public boolean contains(Ship ship) {
         return ships.contains(ship);
     }

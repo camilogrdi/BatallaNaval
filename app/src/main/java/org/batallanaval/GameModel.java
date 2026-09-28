@@ -123,7 +123,7 @@ public class GameModel implements Subject {
     }
 
     public boolean hitIn(Coordinate position) {
-        return fleetPlayerOne.hasHit(position) || fleetPlayerTwo.hasHit(position);
+        return fleetPlayerOne.hasHitIn(position) || fleetPlayerTwo.hasHitIn(position);
     }
 
     public boolean playerOneShipIn(Coordinate position) {
@@ -138,28 +138,27 @@ public class GameModel implements Subject {
         return playerOneShipIn(position) || playerTwoShipIn(position);
     }
 
-    public String getShipSymbolAt(Coordinate position) {
-        String symbol = "";
+    public String getSymbolAt(Coordinate position) {
+        if (missedShotIn(position)) return "WW";
+        
+        if (!isOccupied(position)) return "--";
+
+        if (sunkIn(position)) return "HH";
+
         if (playerOneShipIn(position)) {
-            List<Ship> ships = fleetPlayerOne.getShips();
-            for (Ship s : ships) {
-                if (s.getDamagedPositions().contains(position)) {
-                    symbol = "X2";
-                } else if (s.getOcuppiedPositions().contains(position)) {
-                    symbol = s.piece() + "1";
-                }
+            if (fleetPlayerOne.hasHitIn(position)) {
+                return "X2";
             }
-        } else {
-            List<Ship> ships = fleetPlayerTwo.getShips();
-            for (Ship s : ships) {
-                if (s.getDamagedPositions().contains(position)) {
-                    symbol = "X1";
-                } else if (s.getOcuppiedPositions().contains(position)) {
-                    symbol = s.piece() + "2";
-                }
-            }
+            Ship ship = fleetPlayerOne.getShipAt(position);
+            return ship.piece() + "1";
         }
-        return symbol;
+
+        if (fleetPlayerTwo.hasHitIn(position)) {
+            return "X1";
+        }
+        Ship ship = fleetPlayerTwo.getShipAt(position);
+        return ship.piece() + "2";
+        
     }
 
     public int cantShipsLeftPlayerOne() {

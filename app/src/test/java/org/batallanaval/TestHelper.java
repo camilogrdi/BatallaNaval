@@ -69,16 +69,8 @@ public class TestHelper {
             for (int col = 0; col < boardSize; col++) {
                 Coordinate actual = new Coordinate(row, col);
 
-                if (model.missedShotIn(actual)) {
-                    sb.append("WW ");
-                } else if (model.sunkIn(actual)) {
-                    sb.append("HH ");
-                } else if (model.isOccupied(actual)) {
-                    String simbolo = model.getShipSymbolAt(actual); 
-                    sb.append(simbolo).append(" ");
-                } else {
-                    sb.append("-- ");
-                }
+                sb.append(model.getSymbolAt(actual));
+                sb.append(" ");
             }
             sb.setLength(sb.length() - 1);
             sb.append("\n");
