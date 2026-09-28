@@ -1,6 +1,8 @@
-package org.batallanaval;
+package org.batallanaval.orientation;
 
 import java.util.Set;
+
+import org.batallanaval.Coordinate;
 
 /**
  * OrientationStrategy

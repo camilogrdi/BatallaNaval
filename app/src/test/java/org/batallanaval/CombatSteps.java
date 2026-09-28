@@ -4,6 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.batallanaval.versionFactory.FirstVersion;
+import org.batallanaval.versionFactory.FourthVersionBoat;
+import org.batallanaval.versionFactory.FourthVersionSubmarine;
+import org.batallanaval.versionFactory.SecondVersion;
+import org.batallanaval.versionFactory.ThirdVersion;
+
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

@@ -1,5 +1,9 @@
 package org.batallanaval;
 
+import org.batallanaval.orientation.HorizontalStrategy;
+import org.batallanaval.orientation.OrientationStrategy;
+import org.batallanaval.orientation.VerticalStrategy;
+
 public class InputParser {
     
     public static Coordinate parseCoordinate(String input) {

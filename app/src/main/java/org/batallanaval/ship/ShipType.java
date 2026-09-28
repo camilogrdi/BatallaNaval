@@ -1,4 +1,4 @@
-package org.batallanaval;
+package org.batallanaval.ship;
 
 public enum ShipType {
     BOAT(1, "Barco", "B"),

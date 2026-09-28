@@ -5,6 +5,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.batallanaval.finishCriteria.FinishCriteria;
+import org.batallanaval.fleet.Fleet;
+import org.batallanaval.orientation.OrientationStrategy;
+import org.batallanaval.ship.Ship;
+import org.batallanaval.versionFactory.VersionFactory;
+
 public class GameModel implements Subject {
     
     private Board board;

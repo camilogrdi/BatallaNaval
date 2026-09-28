@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import org.batallanaval.orientation.HorizontalStrategy;
+import org.batallanaval.orientation.OrientationStrategy;
+import org.batallanaval.orientation.VerticalStrategy;
+
 public class TestHelper {
 
     static class ShipCluster {

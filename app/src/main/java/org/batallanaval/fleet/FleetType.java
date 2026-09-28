@@ -1,6 +1,8 @@
-package org.batallanaval;
+package org.batallanaval.fleet;
 
 import java.util.List;
+
+import org.batallanaval.ship.ShipType;
 
 public enum FleetType {
     BOAT_ONLY(List.of(

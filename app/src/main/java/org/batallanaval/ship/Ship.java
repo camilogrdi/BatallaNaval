@@ -1,7 +1,9 @@
-package org.batallanaval;
+package org.batallanaval.ship;
 
 import java.util.HashSet;
 import java.util.Set;
+
+import org.batallanaval.Coordinate;
 
 public class Ship {
 

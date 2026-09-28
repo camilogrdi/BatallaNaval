@@ -1,5 +1,8 @@
-package org.batallanaval;
+package org.batallanaval.finishCriteria;
 
+import org.batallanaval.Ship;
+import org.batallanaval.ShipType;
+import org.batallanaval.fleet.Fleet;
 
 public class DestroyBoats implements FinishCriteria {
 

@@ -1,4 +1,9 @@
-package org.batallanaval;
+package org.batallanaval.versionFactory;
+
+import org.batallanaval.finishCriteria.DestroyAllOrCapital;
+import org.batallanaval.finishCriteria.FinishCriteria;
+import org.batallanaval.fleet.Fleet;
+import org.batallanaval.fleet.FleetType;
 
 public class ThirdVersion implements VersionFactory {
 

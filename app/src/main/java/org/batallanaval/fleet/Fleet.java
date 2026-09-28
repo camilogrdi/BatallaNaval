@@ -1,9 +1,13 @@
-package org.batallanaval;
+package org.batallanaval.fleet;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+
+import org.batallanaval.Coordinate;
+import org.batallanaval.ship.Ship;
+import org.batallanaval.ship.ShipType;
 
 public class Fleet {
     
@@ -48,7 +52,7 @@ public class Fleet {
                 return s;
             }
         }
-        return null;        // REVISAR ESTO
+        return null;
     }
 
     public boolean ocuppiesAny(Set<Coordinate> positions) {

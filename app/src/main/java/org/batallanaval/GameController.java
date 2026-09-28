@@ -1,5 +1,7 @@
 package org.batallanaval;
 
+import org.batallanaval.orientation.OrientationStrategy;
+
 public class GameController {
     
     private final GameModel model;
