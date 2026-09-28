@@ -28,6 +28,16 @@ public class CombatSteps {
         model = new GameModel(new StandardBoard(), new ThirdVersion());
     }
 
+    @Before("@version_cuatro_lanchas")
+    public void setupVersionCuatroLanchas() {
+        model = new GameModel(new StandardBoard(), new FourthVersionBoat());
+    }
+
+    @Before("@version_cuatro_submarinos")
+    public void setupVersionCuatroSubmarinos() {
+        model = new GameModel(new StandardBoard(), new FourthVersionSubmarine());
+    }
+
     @Given("el juego se encuentra en fase de PLAYING")
     public void el_juego_se_encuentra_en_fase_de_playing() {
         model.forcePlayingPhaseForTesting();
