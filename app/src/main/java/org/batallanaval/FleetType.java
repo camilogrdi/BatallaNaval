@@ -16,6 +16,14 @@ public enum FleetType {
         ShipType.CRUISE,
         ShipType.SUBMARINE,
         ShipType.CAPITAL
+    )),
+
+    BOAT_SUB(List.of(
+        ShipType.BOAT,
+        ShipType.BOAT,
+        ShipType.BOAT,
+        ShipType.SUBMARINE,
+        ShipType.SUBMARINE
     ));
 
     public final List<ShipType> initialFleet;
