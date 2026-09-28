@@ -16,6 +16,7 @@ public class Ship {
     public int size() { return type.size; }
     public String description() { return type.description; }
     public String piece() { return type.piece; }
+    public ShipType getType() { return this.type; }
 
     public void setPositions(Set<Coordinate> positions) {
         this.ocuppiedPositions = positions;

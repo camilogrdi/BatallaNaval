@@ -6,7 +6,8 @@ public class DestroyCapital implements FinishCriteria {
     public boolean isLoser(Fleet fleet) {
         return fleet.getShips()
             .stream()
-            .anyMatch(s -> s.size() == 4 && s.isSunk());
+            .filter(ship -> ship.getType() == ShipType.CAPITAL)
+            .anyMatch(Ship::isSunk);
     }
     
 
