@@ -25,11 +25,11 @@ public class GameModel implements Subject {
     private List<Observer> observers = new ArrayList<>();
 
 
-    public GameModel(Board board, VersionFactory versionFactory) {
+    public GameModel(Board board, VersionFactory factory) {
         this.board = board;
-        this.finishCriteria = versionFactory.createFinishCriteria();
-        this.fleetPlayerOne = versionFactory.createFleet();
-        this.fleetPlayerTwo = versionFactory.createFleet();
+        this.finishCriteria = factory.createFinishCriteria();
+        this.fleetPlayerOne = factory.createFleet();
+        this.fleetPlayerTwo = factory.createFleet();
     }
 
     @Override
@@ -103,7 +103,7 @@ public class GameModel implements Subject {
         boolean hit = attackedFleet.recordAttack(position);
         
         if (!hit) {
-            if (!hitIn(position)) {
+            if (!isOccupied(position)) { //fuego amigo
                 this.missedShots.add(position);
             }
             changeTurn();
@@ -121,34 +121,26 @@ public class GameModel implements Subject {
         return true;
     }
 
-    public boolean missedShotIn(Coordinate position) {
-        return missedShots.contains(position);
-    }
-
     public boolean hitIn(Coordinate position) {
         return fleetPlayerOne.hasHitIn(position) || fleetPlayerTwo.hasHitIn(position);
     }
 
-    public boolean playerOneShipIn(Coordinate position) {
-        return fleetPlayerOne.ocuppies(position);
+    private boolean missedShotIn(Coordinate position) {
+        return missedShots.contains(position);
     }
 
-    public boolean playerTwoShipIn(Coordinate position) {
-        return fleetPlayerTwo.ocuppies(position);
+    private boolean isOccupied(Coordinate position) {
+        return fleetPlayerOne.ocuppies(position) || fleetPlayerTwo.ocuppies(position);
     }
 
-    public boolean isOccupied(Coordinate position) {
-        return playerOneShipIn(position) || playerTwoShipIn(position);
-    }
-
-    public String getShipSymbolAt(Coordinate position) {
+    public String getSymbolsFinished(Coordinate position) {
         if (missedShotIn(position)) return "WW";
 
         if (!isOccupied(position)) return "--";
 
         if (sunkIn(position)) return "HH";
 
-        if (playerOneShipIn(position)) {
+        if (fleetPlayerOne.ocuppies(position)) {
             if (fleetPlayerOne.hasHitIn(position)) {
                 return "X2";
             }
@@ -164,12 +156,12 @@ public class GameModel implements Subject {
         
     }
 
-    public String getSymbolAt(Coordinate position) {
+    public String getSymbolsPlaying(Coordinate position) {
         if (missedShotIn(position)) return "WW";
 
         if (sunkIn(position)) return "HH";
 
-        if (playerOneShipIn(position)) {
+        if (fleetPlayerOne.ocuppies(position)) {
             if (fleetPlayerOne.hasHitIn(position)) {
                 return "X2";
             }

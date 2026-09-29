@@ -70,9 +70,9 @@ public class GameView implements Observer {
                 } else {
                     Coordinate coord = new Coordinate(row - 1, col - 1);
                     if (model.getPhase() == GamePhase.FINISHED) {
-                        sb.append(model.getShipSymbolAt(coord)).append(" ");
+                        sb.append(model.getSymbolsFinished(coord)).append(" ");
                     } else {
-                        sb.append(model.getSymbolAt(coord)).append(" ");
+                        sb.append(model.getSymbolsPlaying(coord)).append(" ");
                     }
                 }
                 

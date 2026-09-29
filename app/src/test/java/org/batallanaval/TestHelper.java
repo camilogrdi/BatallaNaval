@@ -69,7 +69,7 @@ public class TestHelper {
             for (int col = 0; col < boardSize; col++) {
                 Coordinate actual = new Coordinate(row, col);
 
-                sb.append(model.getShipSymbolAt(actual));
+                sb.append(model.getSymbolsFinished(actual));
                 sb.append(" ");
             }
             sb.setLength(sb.length() - 1);
