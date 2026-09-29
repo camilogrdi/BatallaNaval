@@ -103,7 +103,9 @@ public class GameModel implements Subject {
         boolean hit = attackedFleet.recordAttack(position);
         
         if (!hit) {
-            this.missedShots.add(position);
+            if (!hitIn(position)) {
+                this.missedShots.add(position);
+            }
             changeTurn();
             notifyObserver();
             return false;
