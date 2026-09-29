@@ -169,6 +169,16 @@ public class GameModel implements Subject {
 
         if (sunkIn(position)) return "HH";
 
+        if (playerOneShipIn(position)) {
+            if (fleetPlayerOne.hasHitIn(position)) {
+                return "X2";
+            }
+        }
+
+        if (fleetPlayerTwo.hasHitIn(position)) {
+            return "X1";
+        }
+
         return "--";
     }
 
