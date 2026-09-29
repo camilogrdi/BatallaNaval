@@ -51,9 +51,34 @@ public class GameView implements Observer {
 
     private void drawBoard() {
         System.out.println("\n--- ESTADO DEL TABLERO ---");
-        
-        // implementar
-        
-        System.out.println("(Renderizado de la cuadrícula pendiente de implementar...)\n");
+        StringBuilder sb = new StringBuilder();
+
+        int rows = model.getBoard().getRows();
+        int cols = model.getBoard().getColumns();
+
+        int rowChar = 65;
+
+        for (int row = 0; row <= rows; row++) {
+            for (int col = 0; col <= cols; col++) {
+                if (row == 0 && col == 0) {
+                    sb.append("  ");
+                } else if (col == 0) {
+                    sb.append((char) rowChar + "  ");
+                    rowChar++;
+                } else if (row == 0) {
+                    sb.append(String.format("%2d ", col));
+                } else {
+                    Coordinate coord = new Coordinate(row - 1, col - 1);
+                    if (model.getPhase() == GamePhase.FINISHED) {
+                        sb.append(model.getShipSymbolAt(coord)).append(" ");
+                    } else {
+                        sb.append(model.getSymbolAt(coord)).append(" ");
+                    }
+                }
+                
+            }
+            sb.append("\n");
+        }
+        System.out.println(sb);
     }
 }

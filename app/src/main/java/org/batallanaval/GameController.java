@@ -60,9 +60,9 @@ public class GameController {
             boolean impacto = model.fireProjectile(targetPosition);
             
             if (impacto) {
-                view.showMessage("Impacto!");
+                view.showMessage("\nImpacto!\n");
             } else {
-                view.showMessage("Agua!");
+                view.showMessage("\nAgua!\n");
             }
         } catch (IllegalArgumentException e) {
             view.showError(e.getMessage());

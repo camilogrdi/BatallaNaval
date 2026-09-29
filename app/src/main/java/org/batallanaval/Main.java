@@ -4,6 +4,8 @@
 package org.batallanaval;
 
 import org.batallanaval.versionFactory.FirstVersion;
+import org.batallanaval.versionFactory.FourthVersionBoat;
+import org.batallanaval.versionFactory.FourthVersionSubmarine;
 import org.batallanaval.versionFactory.VersionFactory;
 
 public class Main {

@@ -105,6 +105,7 @@ public class GameModel implements Subject {
         if (!hit) {
             this.missedShots.add(position);
             changeTurn();
+            notifyObserver();
             return false;
         }
 
@@ -138,9 +139,9 @@ public class GameModel implements Subject {
         return playerOneShipIn(position) || playerTwoShipIn(position);
     }
 
-    public String getSymbolAt(Coordinate position) {
+    public String getShipSymbolAt(Coordinate position) {
         if (missedShotIn(position)) return "WW";
-        
+
         if (!isOccupied(position)) return "--";
 
         if (sunkIn(position)) return "HH";
@@ -161,6 +162,14 @@ public class GameModel implements Subject {
         
     }
 
+    public String getSymbolAt(Coordinate position) {
+        if (missedShotIn(position)) return "WW";
+
+        if (sunkIn(position)) return "HH";
+
+        return "--";
+    }
+
     public int cantShipsLeftPlayerOne() {
         return fleetPlayerOne.cantShipsSetup();
     }
@@ -175,5 +184,9 @@ public class GameModel implements Subject {
 
     void forcePlayingPhaseForTesting() {
         this.phase = GamePhase.PLAYING;
+    }
+
+    public Board getBoard() {
+        return this.board;
     }
 }
