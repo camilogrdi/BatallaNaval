@@ -41,7 +41,7 @@ public class Ship {
     }
 
     public boolean isSunk() {
-        return ocuppiedPositions.size() == damagedParts.size();
+        return ocuppiedPositions.equals(damagedParts);
     }
 
     public boolean isPlaced() {

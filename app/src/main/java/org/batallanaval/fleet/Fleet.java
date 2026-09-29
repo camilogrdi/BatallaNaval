@@ -30,10 +30,6 @@ public class Fleet {
         throw new IllegalArgumentException("No existe un barco en la posición solicitada");
     }
 
-    public boolean contains(Ship ship) {
-        return ships.contains(ship);
-    }
-
     public boolean recordAttack(Coordinate position) {
         for (Ship s : this.ships) {
             if (s.ocuppies(position)) {
