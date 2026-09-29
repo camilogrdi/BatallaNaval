@@ -28,7 +28,7 @@ public class GameController {
         view.showExitMessage();
     }
 
-    private void runSetupTurn() {
+    public void runSetupTurn() {
         view.showMessage("Turno del Jugador " + (model.isTurnPlayerOne() ? "1" : "2") + " para ubicar barcos.");
         
         String inputCoordinate = view.requestInput("Ingresa la coordenada inicial (ej. A5): ");
@@ -49,7 +49,7 @@ public class GameController {
         }
     }
 
-    private void runCombatTurn() {
+    public void runCombatTurn() {
         view.showMessage("Turno de ataque del Jugador " + (model.isTurnPlayerOne() ? "1" : "2"));
         String inputCoordinate = view.requestInput("Ingresa la coordenada a atacar (ej. C7): ");
 

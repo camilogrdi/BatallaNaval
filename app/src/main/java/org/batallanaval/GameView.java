@@ -1,5 +1,6 @@
 package org.batallanaval;
 
+import java.io.InputStream;
 import java.util.Scanner;
 
 public class GameView implements Observer {
@@ -8,7 +9,12 @@ public class GameView implements Observer {
     private final GameModel model; // referencia para consultar el estado
 
     public GameView(GameModel model) {
-        this.scanner = new Scanner(System.in);
+        this(model, System.in);
+    }
+
+    // constructor para tests
+    public GameView(GameModel model, InputStream inputStream) {
+        this.scanner = new Scanner(inputStream);
         this.model = model;
         
         this.model.registerObserver(this); 
