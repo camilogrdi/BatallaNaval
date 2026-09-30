@@ -4,6 +4,10 @@ import org.batallanaval.fleet.Fleet;
 import org.batallanaval.ship.Ship;
 import org.batallanaval.ship.ShipType;
 
+/**
+ * Implements one of the fourth version's finish criterias
+ * The player who destroys every enemy Boat wins
+ */
 public class DestroyBoats implements FinishCriteria {
 
     @Override

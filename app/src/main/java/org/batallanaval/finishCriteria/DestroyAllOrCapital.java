@@ -4,6 +4,11 @@ import org.batallanaval.fleet.Fleet;
 import org.batallanaval.ship.Ship;
 import org.batallanaval.ship.ShipType;
 
+/**
+ * Implements the third version's finish criteria
+ * The player who destroys the capital ship or the rest of the
+ * enemy fleet wins
+ */
 public class DestroyAllOrCapital implements FinishCriteria {
 
     @Override
