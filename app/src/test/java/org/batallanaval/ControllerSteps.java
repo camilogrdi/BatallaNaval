@@ -7,10 +7,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.FileDescriptor;
+import java.io.FileOutputStream;
 import java.io.PrintStream;
 
 import org.batallanaval.versionFactory.FirstVersion;
+import org.batallanaval.versionFactory.FourthVersionSubmarine;
+import org.batallanaval.versionFactory.SecondVersion;
+import org.batallanaval.versionFactory.VersionFactory;
 
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -23,17 +30,24 @@ public class ControllerSteps {
 
     private ByteArrayOutputStream interceptedConsole;
 
-    @Given("un modelo del juego en fase SETUP")
-    public void un_modelo_del_juego_en_fase_setup() {
-        model = new GameModel(new StandardBoard(), new FirstVersion());
+    @Given("un modelo del juego versión {string} en fase SETUP")
+    public void un_modelo_del_juego_en_fase_setup(String version) {
+        VersionFactory gameVersion = new FirstVersion();
+        if (version.equals("cuatro-submarino")) {
+            gameVersion = new FourthVersionSubmarine();
+        }
+        
+        model = new GameModel(new StandardBoard(), gameVersion);
 
         interceptedConsole = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(interceptedConsole));
+        System.setOut(new PrintStream(interceptedConsole));  
+
+        assertTrue(model.getPhase().equals(GamePhase.SETUP));
     }
 
-    @When("el jugador {string} intenta colocar una lancha en la posición {string}")
-    public void el_jugador_intenta_colocar_una_lancha_en_la_posición(String player, String input) {
-        String simInput = input + "\n" + "H" + "\n";
+    @When("el jugador {string} intenta colocar {string} en la posición {string} con orientación {string}")
+    public void el_jugador_intenta_colocar_una_lancha_en_la_posición(String player, String boat,  String input, String orientation) {
+        String simInput = input + "\n" + orientation + "\n";
 
         InputStream simKeyboard = new ByteArrayInputStream(simInput.getBytes());
 
@@ -75,6 +89,30 @@ public class ControllerSteps {
             expectedSymbol = "B2";
         }
         assertEquals(expectedSymbol, symbolAtPos);
+    }
+
+    @Then("el modelo ubica un submarino del jugador {string} en la posición {string}")
+    public void el_modelo_coloca_un_submarino_en_la_posición(String player, String position) {
+        String actualSymbol = model.getSymbolsFinished(InputParser.parseCoordinate(position));
+
+        String expectedSymbol;
+        if (player.equals("uno")) {
+            expectedSymbol = "S1";
+        } else {
+            expectedSymbol = "S2";
+        }
+        assertEquals(expectedSymbol, actualSymbol);
+    }
+
+
+    @Then("el tablero se encuentra en el siguiente estado:")
+    public void el_tablero_queda_en_el_siguiente_estado(String docString) {
+        assertEquals(docString, TestHelper.generarStringDesdeModelo(model));
+    }
+
+    @After
+    public void restaurarConsola() {
+        System.setOut(new PrintStream(new FileOutputStream(FileDescriptor.out)));
     }
 
 }
