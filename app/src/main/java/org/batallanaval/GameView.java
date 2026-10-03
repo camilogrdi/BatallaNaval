@@ -50,6 +50,22 @@ public class GameView implements Observer {
         scanner.close();
     }
 
+    public void showVersionMenu() {
+        System.out.println("\n===================================");
+        System.out.println("         SELECCIÓN DE VERSIÓN         ");
+        System.out.println("===================================\n");
+        System.out.println("[1] Flotas: 4x Lancha (B)" + 
+            "\n    Gana el primero en destruir todos los barcos del enemigo\n");
+        System.out.println("[2] Flotas: 1x Lancha (B), 1x Crucero (CC), 1x Submarino (SSS), 1x Capital(AAAA)" + 
+            "\n    Gana el primero en destruir el barco capital enemigo\n");
+        System.out.println("[3] Flotas: 1x Lancha (B), 1x Crucero (CC), 1x Submarino (SSS), 1x Capital(AAAA)" + 
+            "\n    Gana el primero en destruir el barco capital del enemigo, o el primero en destruir el resto de los barcos del enemigo\n" );
+        System.out.println("[4A] Flotas: 3x Lancha (B), 2x Submarino (SSS)" + 
+            "\n    Gana el primero en destruir todas las lanchas del rival\n");
+        System.out.println("[4B] Flotas: 3x Lancha (B), 2x Submarino (SSS)" + 
+            "\n    Gana el primero en destruir todos los submarinos del rival\n");
+    }
+
     @Override
     public void update() {
         drawBoard();

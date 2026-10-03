@@ -5,31 +5,30 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.batallanaval.finishCriteria.DestroyAll;
 import org.batallanaval.finishCriteria.FinishCriteria;
 import org.batallanaval.fleet.Fleet;
 import org.batallanaval.orientation.OrientationStrategy;
 import org.batallanaval.ship.Ship;
+import org.batallanaval.versionFactory.FirstVersion;
 import org.batallanaval.versionFactory.VersionFactory;
 
 public class GameModel implements Subject {
     
     private Board board;
-    private FinishCriteria finishCriteria;
     private GamePhase phase = GamePhase.SETUP;
     private boolean turnPlayerOne = true;
     private Set<Coordinate> missedShots = new HashSet<>();
-
+    
+    private FinishCriteria finishCriteria;
     private Fleet fleetPlayerOne;
     private Fleet fleetPlayerTwo;
 
     private List<Observer> observers = new ArrayList<>();
 
 
-    public GameModel(Board board, VersionFactory factory) {
+    public GameModel(Board board) {
         this.board = board;
-        this.finishCriteria = factory.createFinishCriteria();
-        this.fleetPlayerOne = factory.createFleet();
-        this.fleetPlayerTwo = factory.createFleet();
     }
 
     @Override
@@ -42,6 +41,12 @@ public class GameModel implements Subject {
         for (Observer o : observers) {
             o.update();
         }
+    }
+
+    public void setVersion(VersionFactory factory) {
+        this.finishCriteria = factory.createFinishCriteria();
+        this.fleetPlayerOne = factory.createFleet();
+        this.fleetPlayerTwo = factory.createFleet();
     }
 
     public GamePhase getPhase() {

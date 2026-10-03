@@ -5,6 +5,43 @@ import org.batallanaval.orientation.OrientationStrategy;
 import org.batallanaval.orientation.VerticalStrategy;
 
 public class InputParser {
+
+    public static GameVersion parseVersion(String input) {
+        if (input == null || input.trim().isEmpty() || input.length() > 2) {
+            throw new IllegalArgumentException("Formato inválido");
+        }
+
+        String cleanInput = input.trim().toUpperCase();
+        char number = cleanInput.charAt(0);
+
+        if (cleanInput.length() >= 2) {
+            char secondNumber = cleanInput.charAt(1);
+
+            if (number == '4') {
+                if (secondNumber != 'A' || secondNumber != 'B') {
+                    throw new IllegalArgumentException("La versión solicitada no está disponible.");
+                }
+
+                if (secondNumber == 'A') {
+                    return GameVersion.FOUR_I;
+                } else if (secondNumber == 'B') {
+                    return GameVersion.FOUR_II;
+                }
+            }
+
+            
+        }
+        
+        if (number == '1') {
+            return GameVersion.ONE;
+        } else if (number == '2') {
+            return GameVersion.TWO;
+        } else if (number == '3') {
+            return GameVersion.THREE;
+        } else {
+            throw new IllegalArgumentException("Versión no disponible.");
+        }
+    }
     
     public static Coordinate parseCoordinate(String input) {
         if (input == null || input.length() < 2 || input.length() > 3) {

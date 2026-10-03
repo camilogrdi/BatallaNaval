@@ -28,6 +28,21 @@ public class GameController {
         view.showExitMessage();
     }
 
+    public GameVersion selectVersion() { 
+    while (true) {
+        view.showVersionMenu(); 
+        String input = view.requestInput("Ingresa la versión del juego deseada (ej. 1): "); 
+
+        try { 
+    
+            return InputParser.parseVersion(input); 
+             
+        } catch (IllegalArgumentException e) { 
+            view.showError(e.getMessage()); 
+        } 
+    }
+}
+
     public void runSetupTurn() {
         view.showMessage("Turno del Jugador " + (model.isTurnPlayerOne() ? "1" : "2") + " para ubicar barcos.");
         

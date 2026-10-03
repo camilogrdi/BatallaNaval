@@ -6,18 +6,35 @@ package org.batallanaval;
 import org.batallanaval.versionFactory.FirstVersion;
 import org.batallanaval.versionFactory.FourthVersionBoat;
 import org.batallanaval.versionFactory.FourthVersionSubmarine;
+import org.batallanaval.versionFactory.SecondVersion;
+import org.batallanaval.versionFactory.ThirdVersion;
 import org.batallanaval.versionFactory.VersionFactory;
 
 public class Main {
     public static void main(String[] args) {
         
         Board board = new StandardBoard();
-        VersionFactory factory = new FirstVersion();
         
-        GameModel model = new GameModel(board, factory);
+        GameModel model = new GameModel(board);
         GameView view = new GameView(model);
         GameController controller = new GameController(model, view);
 
+        GameVersion version = controller.selectVersion();
+        VersionFactory factory;
+        if (version == GameVersion.ONE) {
+            factory = new FirstVersion();
+        } else if (version == GameVersion.TWO) {
+            factory = new SecondVersion();
+        } else if (version == GameVersion.THREE) {
+            factory = new ThirdVersion();
+        } else if (version == GameVersion.FOUR_I) {
+            factory = new FourthVersionBoat();
+        } else {
+            factory = new FourthVersionSubmarine();
+        }
+        
+        model.setVersion(factory);
+        
         controller.start();
     }
 }
