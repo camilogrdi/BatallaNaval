@@ -8,14 +8,22 @@ import org.batallanaval.orientation.HorizontalStrategy;
 import org.batallanaval.orientation.VerticalStrategy;
 import org.batallanaval.versionFactory.FirstVersion;
 
+import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class BoatSetupSteps {
     
-    GameModel model = new GameModel(new StandardBoard(), new FirstVersion());
+    GameModel model = new GameModel(new StandardBoard());
     boolean success;
+
+    @Before
+    public void setUp() {
+        // 2. Dentro del método asignas los valores y llamas a otros métodos
+        model = new GameModel(new StandardBoard());
+        model.setVersion(new FirstVersion());
+    }
 
     @Given("Un tablero del juego en el estado:")
     public void un_tablero_del_juego_en_el_estado(String docString) {

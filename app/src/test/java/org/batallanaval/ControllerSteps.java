@@ -37,7 +37,8 @@ public class ControllerSteps {
             gameVersion = new FourthVersionSubmarine();
         }
         
-        model = new GameModel(new StandardBoard(), gameVersion);
+        model = new GameModel(new StandardBoard());
+        model.setVersion(gameVersion);
 
         interceptedConsole = new ByteArrayOutputStream();
         System.setOut(new PrintStream(interceptedConsole));  
