@@ -33,7 +33,7 @@ public class Main {
             factory = new FourthVersionSubmarine();
         }
         
-        model.setVersion(factory);
+        model.setFactory(factory);
         
         controller.start();
     }

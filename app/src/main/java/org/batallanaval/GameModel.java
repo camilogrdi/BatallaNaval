@@ -20,6 +20,7 @@ public class GameModel implements Subject {
     private boolean turnPlayerOne = true;
     private Set<Coordinate> missedShots = new HashSet<>();
     
+    private GameVersion version;
     private FinishCriteria finishCriteria;
     private Fleet fleetPlayerOne;
     private Fleet fleetPlayerTwo;
@@ -43,14 +44,22 @@ public class GameModel implements Subject {
         }
     }
 
-    public void setVersion(VersionFactory factory) {
+    public void setFactory(VersionFactory factory) {
         this.finishCriteria = factory.createFinishCriteria();
         this.fleetPlayerOne = factory.createFleet();
         this.fleetPlayerTwo = factory.createFleet();
     }
 
+    public void setVersion(GameVersion version) {
+        this.version = version;
+    }
+
     public GamePhase getPhase() {
         return this.phase;
+    }
+
+    public GameVersion getVersion() {
+        return this.version;
     }
 
     public boolean isTurnPlayerOne() {

@@ -22,31 +22,31 @@ public class CombatSteps {
     @Before("@version_uno")
     public void setupVersionUno() {
         model = new GameModel(new StandardBoard());
-        model.setVersion(new FirstVersion());
+        model.setFactory( new FirstVersion());
     }
 
     @Before("@version_dos")
     public void setupVersionDos() {
         model = new GameModel(new StandardBoard());
-        model.setVersion(new SecondVersion());
+        model.setFactory( new SecondVersion());
     }
 
     @Before("@version_tres")
     public void setupVersionTres() {
         model = new GameModel(new StandardBoard());
-        model.setVersion(new ThirdVersion());
+        model.setFactory( new ThirdVersion());
     }
 
     @Before("@version_cuatro_lanchas")
     public void setupVersionCuatroLanchas() {
         model = new GameModel(new StandardBoard());
-        model.setVersion(new FourthVersionBoat());
+        model.setFactory( new FourthVersionBoat());
     }
 
     @Before("@version_cuatro_submarinos")
     public void setupVersionCuatroSubmarinos() {
         model = new GameModel(new StandardBoard());
-        model.setVersion(new FourthVersionSubmarine());
+        model.setFactory( new FourthVersionSubmarine());
     }
 
     @Given("el juego se encuentra en fase de PLAYING")

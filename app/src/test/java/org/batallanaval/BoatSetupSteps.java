@@ -22,7 +22,7 @@ public class BoatSetupSteps {
     public void setUp() {
         // 2. Dentro del método asignas los valores y llamas a otros métodos
         model = new GameModel(new StandardBoard());
-        model.setVersion(new FirstVersion());
+        model.setFactory( new FirstVersion());
     }
 
     @Given("Un tablero del juego en el estado:")

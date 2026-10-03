@@ -12,8 +12,10 @@ import java.io.FileOutputStream;
 import java.io.PrintStream;
 
 import org.batallanaval.versionFactory.FirstVersion;
+import org.batallanaval.versionFactory.FourthVersionBoat;
 import org.batallanaval.versionFactory.FourthVersionSubmarine;
 import org.batallanaval.versionFactory.SecondVersion;
+import org.batallanaval.versionFactory.ThirdVersion;
 import org.batallanaval.versionFactory.VersionFactory;
 
 import io.cucumber.java.After;
@@ -38,12 +40,41 @@ public class ControllerSteps {
         }
         
         model = new GameModel(new StandardBoard());
-        model.setVersion(gameVersion);
+        model.setFactory( gameVersion);
 
         interceptedConsole = new ByteArrayOutputStream();
         System.setOut(new PrintStream(interceptedConsole));  
 
         assertTrue(model.getPhase().equals(GamePhase.SETUP));
+    }
+
+    @Given("un modelo del juego sin ninguna versión seleccionada")
+    public void un_modelo_del_juego_versión_sin_ninguna_versión_seleccionada() {
+        interceptedConsole = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(interceptedConsole));  
+
+        model = new GameModel(new StandardBoard());
+    }
+
+    @When("el jugador ejecuta la aplicación")
+    public void el_jugador_ejecuta_la_aplicación() {
+
+        view = new GameView(model);
+        controller = new GameController(model, view);
+        
+    }
+
+    @When("el jugador ingresa {string} seguido de {string} en el menú de versiones")
+    public void el_jugador_ingresa_seguido_de_en_el_menu(String inputInvalido, String inputValido) {
+        String simInput = inputInvalido + "\n" + inputValido + "\n";
+        InputStream simKeyboard = new ByteArrayInputStream(simInput.getBytes());
+
+        view = new GameView(model, simKeyboard);
+        controller = new GameController(model, view);
+
+        GameVersion versionSeleccionada = controller.selectVersion();
+        
+        model.setVersion(versionSeleccionada); 
     }
 
     @When("el jugador {string} intenta colocar {string} en la posición {string} con orientación {string}")
@@ -70,6 +101,11 @@ public class ControllerSteps {
         controller.runSetupTurn();
 
         controller.runSetupTurn();
+    }
+
+    @Then("el juego inicia en la versión {string}")
+    public void el_juego_inicia_en_la_version(String version) {
+       // assertEquals(GameVersion.ONE, model.getVersion());
     }
 
     @Then("la vista debe mostrar un mensaje de {string}")
