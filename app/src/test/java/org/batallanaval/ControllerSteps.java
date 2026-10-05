@@ -104,8 +104,21 @@ public class ControllerSteps {
     }
 
     @Then("el juego inicia en la versión {string}")
-    public void el_juego_inicia_en_la_version(String version) {
-       // assertEquals(GameVersion.ONE, model.getVersion());
+    public void el_juego_inicia_en_la_version(String string) {
+        GameVersion version;
+        if (string.equals("1")) {
+            version = GameVersion.ONE;
+        } else if (string.equals("2")) {
+            version = GameVersion.TWO;
+        } else if (string.equals("3")) {
+            version = GameVersion.THREE;
+        } else if (string.equals("4A")) {
+            version = GameVersion.FOUR_I;
+        } else {
+            version = GameVersion.FOUR_II;
+        }
+
+        assertEquals(version, model.getVersion());
     }
 
     @Then("la vista debe mostrar un mensaje de {string}")
