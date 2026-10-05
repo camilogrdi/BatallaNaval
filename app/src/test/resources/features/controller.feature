@@ -23,15 +23,12 @@ Scenario: El controlador rechaza una coordenada porque está ocupada
 
 
 Scenario: El controlador rechaza una coordenada porque el submarino se sale del tablero
-    Given un modelo del juego versión "cuatro-submarino" en fase SETUP
-    When el jugador "uno" intenta colocar "lancha" en la posición "A1" con orientación "H"
-    Then el modelo ubica una lancha del jugador "uno" en la posición "A1"
-
-    When el jugador "dos" intenta colocar "lancha" en la posición "J1" con orientación "V"
-    Then el modelo ubica una lancha del jugador "dos" en la posición "J1"
+    Given un modelo del juego versión "cuatro" en fase SETUP
+    When el jugador "uno" intenta colocar "crucero" en la posición "A1" con orientación "H"
+    Then el modelo ubica un crucero del jugador "uno" en la posición "A1"
     And el tablero se encuentra en el siguiente estado:
     """
-    B1 -- -- -- -- -- -- -- -- --
+    C1 C1 -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
@@ -40,62 +37,21 @@ Scenario: El controlador rechaza una coordenada porque el submarino se sale del 
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
-    B2 -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
     """
 
-    When el jugador "uno" intenta colocar "lancha" en la posición "C1" con orientación "V"
-    Then el modelo ubica una lancha del jugador "uno" en la posición "C1"
-
-    When el jugador "dos" intenta colocar "lancha" en la posición "J3" con orientación "V"
-    Then el modelo ubica una lancha del jugador "dos" en la posición "J3"
-    And el tablero se encuentra en el siguiente estado:
-        """
-    B1 -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    B1 -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    B2 -- B2 -- -- -- -- -- -- --
-    """
-
-    When el jugador "uno" intenta colocar "lancha" en la posición "A4" con orientación "H"
-    Then el modelo ubica una lancha del jugador "uno" en la posición "A4"
-
-    When el jugador "dos" intenta colocar "lancha" en la posición "J5" con orientación "H"
-    Then el modelo ubica una lancha del jugador "dos" en la posición "J5"
-    And el tablero se encuentra en el siguiente estado:
-    """
-    B1 -- -- B1 -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    B1 -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    -- -- -- -- -- -- -- -- -- --
-    B2 -- B2 -- B2 -- -- -- -- --
-    """
-
-    When el jugador "uno" intenta colocar "submarino" en la posición "A6" con orientación "V"
-    Then el modelo ubica un submarino del jugador "uno" en la posición "A6"
-
-    When el jugador "dos" intenta colocar "submarino" en la posición "J6" con orientación "V"
+    When el jugador "dos" intenta colocar "crucero" en la posición "J1" con orientación "V"
     Then la vista debe mostrar un mensaje de "Posición inválida. El barco choca con otro o se sale del tablero."
     And el tablero se encuentra en el siguiente estado:
     """
-    B1 -- -- B1 -- S1 -- -- -- --
-    -- -- -- -- -- S1 -- -- -- --
-    B1 -- -- -- -- S1 -- -- -- --
+    C1 C1 -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
-    B2 -- B2 -- B2 -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
     """

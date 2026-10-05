@@ -4,8 +4,7 @@
 package org.batallanaval;
 
 import org.batallanaval.versionFactory.FirstVersion;
-import org.batallanaval.versionFactory.FourthVersionBoat;
-import org.batallanaval.versionFactory.FourthVersionSubmarine;
+import org.batallanaval.versionFactory.FourthVersion;
 import org.batallanaval.versionFactory.SecondVersion;
 import org.batallanaval.versionFactory.ThirdVersion;
 import org.batallanaval.versionFactory.VersionFactory;
@@ -27,10 +26,8 @@ public class Main {
             factory = new SecondVersion();
         } else if (version == GameVersion.THREE) {
             factory = new ThirdVersion();
-        } else if (version == GameVersion.FOUR_I) {
-            factory = new FourthVersionBoat();
-        } else {
-            factory = new FourthVersionSubmarine();
+        } else  {
+            factory = new FourthVersion();
         }
         
         model.setFactory(factory);

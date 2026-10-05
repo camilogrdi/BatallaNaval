@@ -26,10 +26,10 @@ public enum FleetType {
     )),
 
     // 3 basic boats and 2 submarines
-    BOAT_SUB(List.of(
-        ShipType.BOAT,
-        ShipType.BOAT,
-        ShipType.BOAT,
+    CRUISE_SUB(List.of(
+        ShipType.CRUISE,
+        ShipType.CRUISE,
+        ShipType.CRUISE,
         ShipType.SUBMARINE,
         ShipType.SUBMARINE
     ));

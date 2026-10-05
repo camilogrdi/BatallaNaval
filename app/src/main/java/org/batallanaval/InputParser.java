@@ -20,10 +20,8 @@ public class InputParser {
                 return GameVersion.TWO;
             case "3":
                 return GameVersion.THREE;
-            case "4A":
-                return GameVersion.FOUR_I;
-            case "4B":
-                return GameVersion.FOUR_II;
+            case "4":
+                return GameVersion.FOUR;
             default:
                 throw new IllegalArgumentException("[ERROR] Versión no disponible.");
         }

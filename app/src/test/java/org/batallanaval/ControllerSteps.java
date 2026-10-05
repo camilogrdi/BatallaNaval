@@ -12,8 +12,7 @@ import java.io.FileOutputStream;
 import java.io.PrintStream;
 
 import org.batallanaval.versionFactory.FirstVersion;
-import org.batallanaval.versionFactory.FourthVersionBoat;
-import org.batallanaval.versionFactory.FourthVersionSubmarine;
+import org.batallanaval.versionFactory.FourthVersion;
 import org.batallanaval.versionFactory.SecondVersion;
 import org.batallanaval.versionFactory.ThirdVersion;
 import org.batallanaval.versionFactory.VersionFactory;
@@ -35,8 +34,8 @@ public class ControllerSteps {
     @Given("un modelo del juego versión {string} en fase SETUP")
     public void un_modelo_del_juego_en_fase_setup(String version) {
         VersionFactory gameVersion = new FirstVersion();
-        if (version.equals("cuatro-submarino")) {
-            gameVersion = new FourthVersionSubmarine();
+        if (version.equals("cuatro")) {
+            gameVersion = new FourthVersion();
         }
         
         model = new GameModel(new StandardBoard());
@@ -112,10 +111,8 @@ public class ControllerSteps {
             version = GameVersion.TWO;
         } else if (string.equals("3")) {
             version = GameVersion.THREE;
-        } else if (string.equals("4A")) {
-            version = GameVersion.FOUR_I;
         } else {
-            version = GameVersion.FOUR_II;
+            version = GameVersion.FOUR;
         }
 
         assertEquals(version, model.getVersion());
@@ -154,6 +151,18 @@ public class ControllerSteps {
         assertEquals(expectedSymbol, actualSymbol);
     }
 
+    @Then("el modelo ubica un crucero del jugador {string} en la posición {string}")
+    public void el_modelo_ubica_un_crucero_del_jugador_en_la_posición(String player, String position) {
+        String actualSymbol = model.getSymbolsFinished(InputParser.parseCoordinate(position));
+
+        String expectedSymbol;
+        if (player.equals("uno")) {
+            expectedSymbol = "C1";
+        } else {
+            expectedSymbol = "C2";
+        }
+        assertEquals(expectedSymbol, actualSymbol);
+    }
 
     @Then("el tablero se encuentra en el siguiente estado:")
     public void el_tablero_queda_en_el_siguiente_estado(String docString) {

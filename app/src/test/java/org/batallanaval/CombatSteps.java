@@ -5,8 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.batallanaval.versionFactory.FirstVersion;
-import org.batallanaval.versionFactory.FourthVersionBoat;
-import org.batallanaval.versionFactory.FourthVersionSubmarine;
+import org.batallanaval.versionFactory.FourthVersion;
 import org.batallanaval.versionFactory.SecondVersion;
 import org.batallanaval.versionFactory.ThirdVersion;
 
@@ -37,16 +36,10 @@ public class CombatSteps {
         model.setFactory( new ThirdVersion());
     }
 
-    @Before("@version_cuatro_lanchas")
+    @Before("@version_cuatro")
     public void setupVersionCuatroLanchas() {
         model = new GameModel(new StandardBoard());
-        model.setFactory( new FourthVersionBoat());
-    }
-
-    @Before("@version_cuatro_submarinos")
-    public void setupVersionCuatroSubmarinos() {
-        model = new GameModel(new StandardBoard());
-        model.setFactory( new FourthVersionSubmarine());
+        model.setFactory( new FourthVersion());
     }
 
     @Given("el juego se encuentra en fase de PLAYING")

@@ -48,7 +48,7 @@ public class TestHelper {
 
         String[] ordenDeColocacion = {
             "B1", "B2", "B1", "B2", "B1", "B2",
-            "C1", "C2",
+            "C1", "C2", "C1", "C2", "C1", "C2",
             "S1", "S2", "S1", "S2",
             "A1", "A2"
         };
