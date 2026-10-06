@@ -4,24 +4,23 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.batallanaval.Coordinate;
+import org.batallanaval.orientation.OrientationStrategy;
 
-public class Ship {
+public abstract class Ship {
 
-    private ShipType type;
     private Set<Coordinate> ocuppiedPositions = new HashSet<>();
     private Set<Coordinate> damagedParts = new HashSet<>();
+    private OrientationStrategy orientation;
 
-    public Ship(ShipType type) {
-        this.type = type;
+    public abstract int size();
+    public abstract String piece();
+
+    public void setOrientation(OrientationStrategy orientation) {
+        this.orientation = orientation;
     }
 
-    public int size() { return type.size; }
-    public String description() { return type.description; }
-    public String piece() { return type.piece; }
-    public ShipType getType() { return this.type; }
-
-    public void setPositions(Set<Coordinate> positions) {
-        this.ocuppiedPositions = positions;
+    public void place(Coordinate position) {
+        this.ocuppiedPositions = orientation.calculatePositions(position, this.size());
     }
 
     public Set<Coordinate> getOcuppiedPositions() {

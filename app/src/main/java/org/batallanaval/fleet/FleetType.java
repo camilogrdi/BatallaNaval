@@ -25,7 +25,7 @@ public enum FleetType {
         ShipType.CAPITAL
     )),
 
-    // 3 basic boats and 2 submarines
+    // 3 cruises and 2 submarines
     CRUISE_SUB(List.of(
         ShipType.CRUISE,
         ShipType.CRUISE,
