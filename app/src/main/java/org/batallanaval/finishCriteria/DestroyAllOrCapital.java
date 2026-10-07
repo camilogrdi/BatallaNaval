@@ -20,7 +20,7 @@ public class DestroyAllOrCapital implements FinishCriteria {
 
         return capitalSunk || fleet
             .stream()
-            .filter(ship -> ship instanceof Capital)
+            .filter(ship -> !(ship instanceof Capital))
             .allMatch(Ship::isSunk);
     }
     

@@ -100,7 +100,7 @@ public class GameModel implements Subject {
     private boolean hasPendingShips(List<Ship> fleet) {
         return fleet
             .stream()
-            .anyMatch(ship -> ship.isPlaced());
+            .anyMatch(ship -> !ship.isPlaced());
     }
 
     private Ship getNextPendingShip(List<Ship> fleet) {
