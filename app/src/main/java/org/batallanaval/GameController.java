@@ -1,6 +1,6 @@
 package org.batallanaval;
 
-import org.batallanaval.orientation.OrientationStrategy;
+//import org.batallanaval.orientation.OrientationStrategy;
 
 public class GameController {
     
@@ -51,7 +51,7 @@ public class GameController {
 
         try {
             Coordinate targetPosition = InputParser.parseCoordinate(inputCoordinate);
-            OrientationStrategy strategy = InputParser.parseOrientation(inputOrientation);
+            Orientation strategy = InputParser.parseOrientation(inputOrientation);
             
             boolean success = model.placeShip(targetPosition, strategy);
             
