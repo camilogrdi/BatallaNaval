@@ -1,11 +1,13 @@
 package org.batallanaval.versionFactory;
 
+import java.util.List;
+
 import org.batallanaval.finishCriteria.FinishCriteria;
-import org.batallanaval.fleet.Fleet;
+import org.batallanaval.ship.Ship;
 
 public interface VersionFactory {
     
-    Fleet createFleet();
+    List<Ship> createShips();
 
     FinishCriteria createFinishCriteria();
 

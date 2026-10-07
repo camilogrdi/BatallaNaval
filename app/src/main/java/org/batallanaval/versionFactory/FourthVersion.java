@@ -1,15 +1,25 @@
 package org.batallanaval.versionFactory;
 
+import java.util.List;
+
 import org.batallanaval.finishCriteria.DestroyCruises;
 import org.batallanaval.finishCriteria.FinishCriteria;
-import org.batallanaval.fleet.Fleet;
-import org.batallanaval.fleet.FleetType;
+import org.batallanaval.ship.Cruise;
+import org.batallanaval.ship.Ship;
+import org.batallanaval.ship.Submarine;
 
 public class FourthVersion implements VersionFactory {
 
     @Override
-    public Fleet createFleet() {
-        return new Fleet(FleetType.CRUISE_SUB);
+    public List<Ship> createShips() {
+        List<Ship> ships = List.of(
+            new Cruise(),
+            new Cruise(),
+            new Cruise(),
+            new Submarine(),
+            new Submarine()
+        );
+        return ships;
     }
 
     @Override

@@ -1,15 +1,26 @@
 package org.batallanaval.versionFactory;
 
+import java.util.List;
+
 import org.batallanaval.finishCriteria.DestroyCapital;
 import org.batallanaval.finishCriteria.FinishCriteria;
-import org.batallanaval.fleet.Fleet;
-import org.batallanaval.fleet.FleetType;
+import org.batallanaval.ship.Boat;
+import org.batallanaval.ship.Capital;
+import org.batallanaval.ship.Cruise;
+import org.batallanaval.ship.Ship;
+import org.batallanaval.ship.Submarine;
 
 public class SecondVersion implements VersionFactory {
 
     @Override
-    public Fleet createFleet() {
-        return new Fleet(FleetType.STANDARD);
+    public List<Ship> createShips() {
+        List<Ship> ships = List.of(
+            new Boat(),
+            new Cruise(),
+            new Submarine(),
+            new Capital()
+        );
+        return ships;
     }
 
     @Override
