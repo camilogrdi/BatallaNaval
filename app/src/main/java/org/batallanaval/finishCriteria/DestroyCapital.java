@@ -1,9 +1,8 @@
 package org.batallanaval.finishCriteria;
 
-import org.batallanaval.fleet.Fleet;
+import java.util.List;
+import org.batallanaval.ship.Capital;
 import org.batallanaval.ship.Ship;
-import org.batallanaval.ship.ShipType;
-
 
 /**
  * Implements the second version's finish criteria
@@ -12,10 +11,10 @@ import org.batallanaval.ship.ShipType;
 public class DestroyCapital implements FinishCriteria {
 
     @Override
-    public boolean isLoser(Fleet fleet) {
-        return fleet.getShips()
+    public boolean isLoser(List<Ship> fleet) {
+        return fleet
             .stream()
-            .filter(ship -> ship.getType() == ShipType.CAPITAL)
+            .filter(ship -> ship instanceof Capital)
             .anyMatch(Ship::isSunk);
     }
     

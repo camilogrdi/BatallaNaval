@@ -1,7 +1,8 @@
 package org.batallanaval.finishCriteria;
 
-import org.batallanaval.fleet.Fleet;
+import java.util.List;
+import org.batallanaval.ship.Ship;
 
 public interface FinishCriteria {
-    boolean isLoser(Fleet fleet);
+    boolean isLoser(List<Ship> fleet);
 }

@@ -1,6 +1,6 @@
 package org.batallanaval.finishCriteria;
 
-import org.batallanaval.fleet.Fleet;
+import java.util.List;
 import org.batallanaval.ship.Ship;
 
 /**
@@ -10,8 +10,8 @@ import org.batallanaval.ship.Ship;
 public class DestroyAll implements FinishCriteria {
 
     @Override
-    public boolean isLoser(Fleet fleet) {
-        return fleet.getShips()
+    public boolean isLoser(List<Ship> fleet) {
+        return fleet
             .stream()
             .allMatch(Ship::isSunk);
     }
