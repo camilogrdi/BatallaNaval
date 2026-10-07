@@ -4,31 +4,42 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.batallanaval.Coordinate;
+import org.batallanaval.Orientation;
+import org.batallanaval.orientation.HorizontalStrategy;
 import org.batallanaval.orientation.OrientationStrategy;
+import org.batallanaval.orientation.VerticalStrategy;
 
 public abstract class Ship {
 
-    private Set<Coordinate> ocuppiedPositions = new HashSet<>();
+    private Set<Coordinate> occupiedPositions = new HashSet<>();
     private Set<Coordinate> damagedParts = new HashSet<>();
     private OrientationStrategy orientation;
 
     public abstract int size();
     public abstract String piece();
 
-    public void setOrientation(OrientationStrategy orientation) {
-        this.orientation = orientation;
+    public void setOrientation(Orientation orientation) {
+        if (orientation.equals(Orientation.HORIZONTAL)) {
+            this.orientation = new HorizontalStrategy();
+        } else {
+            this.orientation = new VerticalStrategy();
+        }
+    }
+
+    public Set<Coordinate> calculatePositions(Coordinate position) {
+        return this.orientation.calculatePositions(position, this.size());
     }
 
     public void place(Coordinate position) {
-        this.ocuppiedPositions = orientation.calculatePositions(position, this.size());
+        this.occupiedPositions = orientation.calculatePositions(position, this.size());
     }
 
-    public Set<Coordinate> getOcuppiedPositions() {
-        return new HashSet<>(this.ocuppiedPositions);
+    public Set<Coordinate> getOccupiedPositions() {
+        return new HashSet<>(this.occupiedPositions);
     }
 
-    public boolean ocuppies(Coordinate position) {
-        return this.ocuppiedPositions.contains(position);
+    public boolean occupies(Coordinate position) {
+        return this.occupiedPositions.contains(position);
     }
 
     public boolean damagedIn(Coordinate position) {
@@ -40,11 +51,11 @@ public abstract class Ship {
     }
 
     public boolean isSunk() {
-        return ocuppiedPositions.equals(damagedParts);
+        return occupiedPositions.equals(damagedParts);
     }
 
     public boolean isPlaced() {
-        return !ocuppiedPositions.isEmpty();
+        return !occupiedPositions.isEmpty();
     }
 
 }
