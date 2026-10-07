@@ -35,9 +35,9 @@ public class BoatSetupSteps {
         Coordinate pos = InputParser.parseCoordinate(posicion);
         
         if (orientacion.equals("horizontalmente")) {
-            success = model.placeShip(pos, new HorizontalStrategy());
+            success = model.placeShip(pos, Orientation.HORIZONTAL);
         } else {
-            success = model.placeShip(pos, new VerticalStrategy());
+            success = model.placeShip(pos, Orientation.VERTICAL);
         }
         
     }

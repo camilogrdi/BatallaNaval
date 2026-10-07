@@ -4,18 +4,14 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import org.batallanaval.orientation.HorizontalStrategy;
-import org.batallanaval.orientation.OrientationStrategy;
-import org.batallanaval.orientation.VerticalStrategy;
-
 public class TestHelper {
 
     static class ShipCluster {
         String simbolo;
         Coordinate origen;
-        OrientationStrategy estrategia;
+        Orientation estrategia;
 
-        public ShipCluster(String simbolo, Coordinate origen, OrientationStrategy estrategia) {
+        public ShipCluster(String simbolo, Coordinate origen, Orientation estrategia) {
             this.simbolo = simbolo;
             this.origen = origen;
             this.estrategia = estrategia;
@@ -94,12 +90,12 @@ public class TestHelper {
     private static ShipCluster analizarCluster(String simbolo, List<Coordinate> casilleros) {
         casilleros.sort(Comparator.comparingInt(Coordinate::row).thenComparingInt(Coordinate::col));
         Coordinate origen = casilleros.get(0);
-        OrientationStrategy estrategia;
+        Orientation estrategia;
         
         if (casilleros.size() > 1 && casilleros.get(0).row() == casilleros.get(1).row()) {
-            estrategia = new HorizontalStrategy();
+            estrategia = Orientation.HORIZONTAL;
         } else {
-            estrategia = new VerticalStrategy();
+            estrategia = Orientation.VERTICAL;
         }
         return new ShipCluster(simbolo, origen, estrategia);
     }
