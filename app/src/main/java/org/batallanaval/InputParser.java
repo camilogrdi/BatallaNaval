@@ -1,9 +1,5 @@
 package org.batallanaval;
 
-import org.batallanaval.orientation.HorizontalStrategy;
-import org.batallanaval.orientation.OrientationStrategy;
-import org.batallanaval.orientation.VerticalStrategy;
-
 public class InputParser {
 
     public static GameVersion parseVersion(String input) {
@@ -56,16 +52,16 @@ public class InputParser {
         }
     }
 
-    public static OrientationStrategy parseOrientation(String input) {
+    public static Orientation parseOrientation(String input) {
         if (input == null || input.trim().isEmpty()) {
             throw new IllegalArgumentException("La orientación no puede estar vacía.");
         }
         
         String cleanInput = input.trim().toUpperCase();
         if (cleanInput.equals("H")) {
-            return new HorizontalStrategy();
+            return Orientation.HORIZONTAL;
         } else if (cleanInput.equals("V")) {
-            return new VerticalStrategy();
+            return Orientation.VERTICAL;
         } else {
             throw new IllegalArgumentException("Orientación inválida. Ingresa 'H' o 'V'.");
         }

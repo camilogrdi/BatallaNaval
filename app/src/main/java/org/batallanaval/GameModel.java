@@ -1,16 +1,12 @@
 package org.batallanaval;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
-import org.batallanaval.finishCriteria.DestroyAll;
 import org.batallanaval.finishCriteria.FinishCriteria;
-import org.batallanaval.fleet.Fleet;
-import org.batallanaval.orientation.OrientationStrategy;
 import org.batallanaval.ship.Ship;
-import org.batallanaval.versionFactory.FirstVersion;
 import org.batallanaval.versionFactory.VersionFactory;
 
 public class GameModel implements Subject {
@@ -22,8 +18,8 @@ public class GameModel implements Subject {
     
     private GameVersion version;
     private FinishCriteria finishCriteria;
-    private Fleet fleetPlayerOne;
-    private Fleet fleetPlayerTwo;
+    private List<Ship> fleetPlayerOne;
+    private List<Ship> fleetPlayerTwo;
 
     private List<Observer> observers = new ArrayList<>();
 
@@ -46,8 +42,8 @@ public class GameModel implements Subject {
 
     public void setFactory(VersionFactory factory) {
         this.finishCriteria = factory.createFinishCriteria();
-        this.fleetPlayerOne = factory.createFleet();
-        this.fleetPlayerTwo = factory.createFleet();
+        this.fleetPlayerOne = factory.createShips();
+        this.fleetPlayerTwo = factory.createShips();
     }
 
     public void setVersion(GameVersion version) {
@@ -66,38 +62,60 @@ public class GameModel implements Subject {
         return this.turnPlayerOne;
     }
 
-    public boolean placeShip(Coordinate position, OrientationStrategy orientation) {
+    public boolean placeShip(Coordinate position, Orientation orientation) {
         if (phase != GamePhase.SETUP) {
             throw new IllegalStateException("No se puede posicionar un barco en una fase distinta a SETUP");
         }
 
-        Fleet activeFleet = turnPlayerOne ? fleetPlayerOne : fleetPlayerTwo;
+        List<Ship> activeFleet = turnPlayerOne ? fleetPlayerOne : fleetPlayerTwo;
 
-        if (!activeFleet.hasPendingShips()) {
+        if (!hasPendingShips(activeFleet)) {
             return false;
         }
 
-        Ship ship = activeFleet.getNextPendingShip();
-        Set<Coordinate> positions = orientation.calculatePositions(position, ship.size());
+        Ship ship = getNextPendingShip(activeFleet);
+        ship.setOrientation(orientation);
+        Set<Coordinate> positions = ship.calculatePositions(position);
         if (!board.containsAll(positions)) {
             return false;
         }
 
         // colisiones
-        if (fleetPlayerOne.ocuppiesAny(positions) || fleetPlayerTwo.ocuppiesAny(positions)) {
+        if (occupiesAny(fleetPlayerOne, positions) || occupiesAny(fleetPlayerTwo, positions)) {
             return false;
         }
 
-        ship.setPositions(positions);
+        ship.place(position);
 
         // no más barcos para posicionar
-        if (!fleetPlayerOne.hasPendingShips() && !fleetPlayerTwo.hasPendingShips()) {
+        if (!hasPendingShips(fleetPlayerOne) && !hasPendingShips(fleetPlayerTwo)) {
             phase = GamePhase.PLAYING;
         }
 
         changeTurn();
         notifyObserver();
         return true;
+    }
+
+    private boolean hasPendingShips(List<Ship> fleet) {
+        return fleet
+            .stream()
+            .anyMatch(ship -> ship.isPlaced());
+    }
+
+    private Ship getNextPendingShip(List<Ship> fleet) {
+        return fleet
+            .stream()
+            .filter(ship -> !ship.isPlaced())
+            .findFirst()
+            .orElseThrow(() -> new IllegalStateException("No se encontró un barco sin ubicar"));
+    }
+
+    private boolean occupiesAny(List<Ship> fleet, Set<Coordinate> positions) {
+        return fleet
+            .stream()
+            .map(Ship::getOccupiedPositions)
+            .anyMatch(shipPositions -> !Collections.disjoint(shipPositions, positions));
     }
 
     private void changeTurn() {
@@ -112,12 +130,13 @@ public class GameModel implements Subject {
             throw new IllegalArgumentException("Posición ilegal");
         }
 
-        Fleet attackedFleet = turnPlayerOne ? fleetPlayerTwo : fleetPlayerOne;
+        List<Ship> attackedFleet = turnPlayerOne ? fleetPlayerTwo : fleetPlayerOne;
+        List<Ship> shootingFleet = turnPlayerOne ? fleetPlayerOne : fleetPlayerTwo;
 
-        boolean hit = attackedFleet.recordAttack(position);
+        boolean hit = recordAttack(attackedFleet, position);
         
         if (!hit) {
-            if (!isOccupied(position)) { //fuego amigo
+            if (!occupies(shootingFleet, position)) { //fuego amigo
                 this.missedShots.add(position);
             }
             changeTurn();
@@ -135,39 +154,60 @@ public class GameModel implements Subject {
         return true;
     }
 
+    private boolean recordAttack(List<Ship> fleet, Coordinate position) {
+        for (Ship s : fleet) {
+            if (s.occupies(position)) {
+                s.recordHit(position);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean occupies(List<Ship> fleet, Coordinate position) {
+        return fleet
+            .stream()
+            .anyMatch(ship -> ship.occupies(position));
+    }
+
     public boolean hitIn(Coordinate position) {
-        return fleetPlayerOne.hasHitIn(position) || fleetPlayerTwo.hasHitIn(position);
-    }
-
-    private boolean missedShotIn(Coordinate position) {
-        return missedShots.contains(position);
-    }
-
-    private boolean isOccupied(Coordinate position) {
-        return fleetPlayerOne.ocuppies(position) || fleetPlayerTwo.ocuppies(position);
+        for (int i = 0; i < fleetPlayerOne.size(); i++) {
+            if (fleetPlayerOne.get(i).damagedIn(position) || fleetPlayerTwo.get(i).damagedIn(position)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public String getSymbolsFinished(Coordinate position) {
         if (missedShotIn(position)) return "WW";
 
-        if (!isOccupied(position)) return "--";
+        if (!occupies(fleetPlayerOne, position) && !occupies(fleetPlayerTwo, position)) return "--";
 
         if (sunkIn(position)) return "HH";
 
-        if (fleetPlayerOne.ocuppies(position)) {
-            if (fleetPlayerOne.hasHitIn(position)) {
+        if (occupies(fleetPlayerOne, position)) {
+            if (hitIn(position)) {
                 return "X2";
             }
-            Ship ship = fleetPlayerOne.getShipAt(position);
+            Ship ship = getShipAt(fleetPlayerOne, position);
             return ship.piece() + "1";
         }
 
-        if (fleetPlayerTwo.hasHitIn(position)) {
+        if (occupies(fleetPlayerTwo, position) && hitIn(position)) {
             return "X1";
         }
-        Ship ship = fleetPlayerTwo.getShipAt(position);
+        Ship ship = getShipAt(fleetPlayerTwo, position);
         return ship.piece() + "2";
         
+    }
+
+    private Ship getShipAt(List<Ship> fleet, Coordinate position) {
+        return fleet
+            .stream()
+            .filter(ship -> ship.occupies(position))
+            .findAny()
+            .orElseThrow(() -> new IllegalStateException("No existe un barco de la flota en la posición indicada"));
     }
 
     public String getSymbolsPlaying(Coordinate position) {
@@ -175,29 +215,54 @@ public class GameModel implements Subject {
 
         if (sunkIn(position)) return "HH";
 
-        if (fleetPlayerOne.ocuppies(position)) {
-            if (fleetPlayerOne.hasHitIn(position)) {
+        if (occupies(fleetPlayerOne, position) && hitIn(position)) {
                 return "X2";
-            }
         }
 
-        if (fleetPlayerTwo.hasHitIn(position)) {
+        if (occupies(fleetPlayerTwo, position) && hitIn(position)) {
             return "X1";
         }
 
         return "--";
     }
 
+    private boolean missedShotIn(Coordinate position) {
+        return missedShots.contains(position);
+    }
+
     public int cantShipsLeftPlayerOne() {
-        return fleetPlayerOne.cantShipsSetup();
+        int cant = 0;
+        
+        for (Ship s : fleetPlayerOne) {
+            if (s.isPlaced()) 
+                cant ++;
+        }
+        return cant;
     }
 
     public int cantShipsLeftPlayerTwo() {
-        return fleetPlayerTwo.cantShipsSetup();
+        int cant = 0;
+        
+        for (Ship s : fleetPlayerTwo) {
+            if (s.isPlaced()) 
+                cant ++;
+        }
+        return cant;
     }
 
     public boolean sunkIn(Coordinate position) {
-        return (fleetPlayerOne.sunkIn(position) || fleetPlayerTwo.sunkIn(position));
+        for (int i = 0; i < fleetPlayerOne.size(); i++) {
+            Ship shipOne = fleetPlayerOne.get(i);
+            if (shipOne.occupies(position) && shipOne.isSunk()) {
+                return true;
+            }
+
+            Ship shipTwo = fleetPlayerTwo.get(i);
+            if (shipTwo.occupies(position) && shipTwo.isSunk()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     void forcePlayingPhaseForTesting() {
