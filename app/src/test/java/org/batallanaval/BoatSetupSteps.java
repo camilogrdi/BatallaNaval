@@ -4,9 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.batallanaval.orientation.HorizontalStrategy;
-import org.batallanaval.orientation.VerticalStrategy;
-import org.batallanaval.versionFactory.FirstVersion;
+import org.batallanaval.versionFactory.FirstVersionFactory;
 
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
@@ -22,7 +20,7 @@ public class BoatSetupSteps {
     public void setUp() {
         // 2. Dentro del método asignas los valores y llamas a otros métodos
         model = new GameModel(new StandardBoard());
-        model.setFactory( new FirstVersion());
+        model.setFactory( new FirstVersionFactory());
     }
 
     @Given("Un tablero del juego en el estado:")

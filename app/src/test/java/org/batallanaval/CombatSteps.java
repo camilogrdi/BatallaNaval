@@ -4,10 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.batallanaval.versionFactory.FirstVersion;
-import org.batallanaval.versionFactory.FourthVersion;
-import org.batallanaval.versionFactory.SecondVersion;
-import org.batallanaval.versionFactory.ThirdVersion;
+import org.batallanaval.versionFactory.FirstVersionFactory;
+import org.batallanaval.versionFactory.FourthVersionFactory;
+import org.batallanaval.versionFactory.SecondVersionFactory;
+import org.batallanaval.versionFactory.ThirdVersionFactory;
 
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
@@ -21,25 +21,25 @@ public class CombatSteps {
     @Before("@version_uno")
     public void setupVersionUno() {
         model = new GameModel(new StandardBoard());
-        model.setFactory( new FirstVersion());
+        model.setFactory( new FirstVersionFactory());
     }
 
     @Before("@version_dos")
     public void setupVersionDos() {
         model = new GameModel(new StandardBoard());
-        model.setFactory( new SecondVersion());
+        model.setFactory( new SecondVersionFactory());
     }
 
     @Before("@version_tres")
     public void setupVersionTres() {
         model = new GameModel(new StandardBoard());
-        model.setFactory( new ThirdVersion());
+        model.setFactory( new ThirdVersionFactory());
     }
 
     @Before("@version_cuatro")
     public void setupVersionCuatroLanchas() {
         model = new GameModel(new StandardBoard());
-        model.setFactory( new FourthVersion());
+        model.setFactory( new FourthVersionFactory());
     }
 
     @Given("el juego se encuentra en fase de PLAYING")

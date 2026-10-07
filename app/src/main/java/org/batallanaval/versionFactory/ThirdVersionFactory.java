@@ -2,7 +2,7 @@ package org.batallanaval.versionFactory;
 
 import java.util.List;
 
-import org.batallanaval.finishCriteria.DestroyCapital;
+import org.batallanaval.finishCriteria.DestroyAllOrCapital;
 import org.batallanaval.finishCriteria.FinishCriteria;
 import org.batallanaval.ship.Boat;
 import org.batallanaval.ship.Capital;
@@ -10,7 +10,7 @@ import org.batallanaval.ship.Cruise;
 import org.batallanaval.ship.Ship;
 import org.batallanaval.ship.Submarine;
 
-public class SecondVersion implements VersionFactory {
+public class ThirdVersionFactory implements VersionFactory {
 
     @Override
     public List<Ship> createShips() {
@@ -25,7 +25,7 @@ public class SecondVersion implements VersionFactory {
 
     @Override
     public FinishCriteria createFinishCriteria() {
-        return new DestroyCapital();
+        return new DestroyAllOrCapital();
     }
     
 }

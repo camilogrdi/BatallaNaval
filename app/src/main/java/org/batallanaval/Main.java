@@ -3,10 +3,10 @@
  */
 package org.batallanaval;
 
-import org.batallanaval.versionFactory.FirstVersion;
-import org.batallanaval.versionFactory.FourthVersion;
-import org.batallanaval.versionFactory.SecondVersion;
-import org.batallanaval.versionFactory.ThirdVersion;
+import org.batallanaval.versionFactory.FirstVersionFactory;
+import org.batallanaval.versionFactory.FourthVersionFactory;
+import org.batallanaval.versionFactory.SecondVersionFactory;
+import org.batallanaval.versionFactory.ThirdVersionFactory;
 import org.batallanaval.versionFactory.VersionFactory;
 
 public class Main {
@@ -21,13 +21,13 @@ public class Main {
         GameVersion version = controller.selectVersion();
         VersionFactory factory;
         if (version == GameVersion.ONE) {
-            factory = new FirstVersion();
+            factory = new FirstVersionFactory();
         } else if (version == GameVersion.TWO) {
-            factory = new SecondVersion();
+            factory = new SecondVersionFactory();
         } else if (version == GameVersion.THREE) {
-            factory = new ThirdVersion();
+            factory = new ThirdVersionFactory();
         } else  {
-            factory = new FourthVersion();
+            factory = new FourthVersionFactory();
         }
         
         model.setFactory(factory);

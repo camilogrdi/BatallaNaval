@@ -7,7 +7,7 @@ import org.batallanaval.finishCriteria.FinishCriteria;
 import org.batallanaval.ship.Boat;
 import org.batallanaval.ship.Ship;
 
-public class FirstVersion implements VersionFactory {
+public class FirstVersionFactory implements VersionFactory {
 
     @Override
     public List<Ship> createShips() {

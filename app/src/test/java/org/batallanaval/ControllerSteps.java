@@ -11,14 +11,11 @@ import java.io.FileDescriptor;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
 
-import org.batallanaval.versionFactory.FirstVersion;
-import org.batallanaval.versionFactory.FourthVersion;
-import org.batallanaval.versionFactory.SecondVersion;
-import org.batallanaval.versionFactory.ThirdVersion;
+import org.batallanaval.versionFactory.FirstVersionFactory;
+import org.batallanaval.versionFactory.FourthVersionFactory;
 import org.batallanaval.versionFactory.VersionFactory;
 
 import io.cucumber.java.After;
-import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -33,9 +30,9 @@ public class ControllerSteps {
 
     @Given("un modelo del juego versión {string} en fase SETUP")
     public void un_modelo_del_juego_en_fase_setup(String version) {
-        VersionFactory gameVersion = new FirstVersion();
+        VersionFactory gameVersion = new FirstVersionFactory();
         if (version.equals("cuatro")) {
-            gameVersion = new FourthVersion();
+            gameVersion = new FourthVersionFactory();
         }
         
         model = new GameModel(new StandardBoard());
