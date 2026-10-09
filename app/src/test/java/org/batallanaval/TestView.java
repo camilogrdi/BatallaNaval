@@ -8,12 +8,8 @@ import java.util.Queue;
 public class TestView implements View {
     private Queue<String> inputs = new LinkedList<>();
     public List<String> errors = new ArrayList<>();
+    public List<String> messages = new ArrayList<>();
 
-    private GameModel model;    
-
-    public TestView(GameModel model) {
-        this.model = model;
-    }
 
     public void enqueueInput(String input) {
         inputs.add(input);
@@ -22,6 +18,16 @@ public class TestView implements View {
     public boolean capturedError(String error) {
         for (String err : errors) {
             if (err.contains(error)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean capturedMessage(String message) {
+        for (String msg : messages) {
+            if (msg.contains(message)) {
                 return true;
             }
         }
@@ -39,7 +45,7 @@ public class TestView implements View {
 
     @Override
     public void showMessage(String message) {
-
+        messages.add(message);
     }
 
     @Override
