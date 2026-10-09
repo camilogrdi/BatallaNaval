@@ -2,7 +2,7 @@ package org.batallanaval;
 
 public class InputParser {
 
-    public static GameVersion parseVersion(String input) {
+    public static String parseVersion(String input) {
         if (input == null || input.length() > 2) {
             throw new IllegalArgumentException("Formato inválido");
         }
@@ -11,13 +11,13 @@ public class InputParser {
 
         switch (cleanInput) {
             case "1":
-                return GameVersion.ONE;
+                return "ONE";
             case "2":
-                return GameVersion.TWO;
+                return "TWO";
             case "3":
-                return GameVersion.THREE;
+                return "THREE";
             case "4":
-                return GameVersion.FOUR;
+                return "FOUR";
             default:
                 throw new IllegalArgumentException("[ERROR] Versión no disponible.");
         }

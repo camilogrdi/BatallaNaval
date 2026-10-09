@@ -2,10 +2,10 @@ package org.batallanaval;
 
 public class GameController {
     
-    private final GameModel model;
-    private final GameView view;
+    private final Model model;
+    private final View view;
 
-    public GameController(GameModel model, GameView view) {
+    public GameController(Model model, View view) {
         this.model = model;
         this.view = view;
     }
@@ -26,20 +26,20 @@ public class GameController {
         view.showExitMessage();
     }
 
-    public GameVersion selectVersion() { 
-    while (true) {
-        view.showVersionMenu(); 
-        String input = view.requestInput("Ingresa la versión del juego deseada (ej. 1): "); 
+    public String selectVersion() { 
+        while (true) {
+            view.showVersionMenu(); 
+            String input = view.requestInput("Ingresa la versión del juego deseada (ej. 1): "); 
 
-        try { 
-    
-            return InputParser.parseVersion(input); 
-             
-        } catch (IllegalArgumentException e) { 
-            view.showError(e.getMessage()); 
-        } 
+            try { 
+        
+                return InputParser.parseVersion(input); 
+                
+            } catch (IllegalArgumentException e) { 
+                view.showError(e.getMessage()); 
+            } 
+        }
     }
-}
 
     public void runSetupTurn() {
         view.showMessage("Turno del Jugador " + (model.isTurnPlayerOne() ? "1" : "2") + " para ubicar barcos.");

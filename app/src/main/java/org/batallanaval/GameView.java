@@ -3,7 +3,7 @@ package org.batallanaval;
 import java.io.InputStream;
 import java.util.Scanner;
 
-public class GameView implements Observer {
+public class GameView implements Observer, View {
     
     private final Scanner scanner;
     private final GameModel model; // referencia para consultar el estado
@@ -20,14 +20,10 @@ public class GameView implements Observer {
         this.model.registerObserver(this); 
     }
 
-    // métodos de entrada
-
     public String requestInput(String message) {
         System.out.print(message);
         return scanner.nextLine();
     }
-
-    // métodos de salida
 
     public void showMessage(String message) {
         System.out.println(message);
@@ -64,7 +60,6 @@ public class GameView implements Observer {
             "\n    Gana el primero en destruir todos los cruceros del rival\n");
     }
 
-    @Override
     public void update() {
         drawBoard();
     }
