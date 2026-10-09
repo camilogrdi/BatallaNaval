@@ -9,23 +9,33 @@ import io.cucumber.java.en.When;
 
 public class ControllerSteps {
 
-    private GameModel model;
+    private TestModel model;
     private TestView view;
     private GameController controller;
 
     @Given("un modelo del juego versión {string} en fase SETUP")
     public void un_modelo_del_juego_en_fase_setup(String version) {
-        this.model = new GameModel(new StandardBoard());
-        this.view = new TestView(model);
+        this.model = new TestModel(new StandardBoard());
+        this.view = new TestView();
         this.controller = new GameController(model, view);
 
         model.setVersion( version);
     }
 
+    @Given("un modelo del juego versión {string} en fase PLAYING")
+    public void un_modelo_del_juego_versión_en_fase_playing(String string) {
+        this.model = new TestModel(new StandardBoard());
+        this.view = new TestView();
+        this.controller = new GameController(model, view);
+
+        model.setVersion(string);
+        model.setPhase(GamePhase.PLAYING);
+    }
+
     @Given("un modelo del juego sin ninguna versión seleccionada")
     public void un_modelo_del_juego_versión_sin_ninguna_versión_seleccionada() {
-        this.model = new GameModel(new StandardBoard());
-        this.view = new TestView(model);
+        this.model = new TestModel(new StandardBoard());
+        this.view = new TestView();
         this.controller = new GameController(model, view);
     }
 
@@ -44,7 +54,35 @@ public class ControllerSteps {
         view.enqueueInput(input);
         view.enqueueInput(orientation);
 
+        model.feedShipBuffer(boat);
+
         controller.runSetupTurn();
+    }
+
+    @When("el jugador {string} dispara a una posición vacía")
+    public void el_jugador_dispara_a_una_posición_vacía(String player) {
+        view.enqueueInput("A1");
+        if (player.equals("uno")) {
+            model.setTurn(true);
+        } else {
+            model.setTurn(false);
+        }
+
+        controller.runCombatTurn();
+    }
+
+    @When("el jugador {string} dispara a una posición ocupada")
+    public void el_jugador_dispara_a_una_posición_ocupada(String player) {
+        if (player.equals("uno")) {
+            model.setTurn(true);
+        } else {
+            model.setTurn(false);
+        }
+        
+        view.enqueueInput("A1");
+        model.fakeFleetOne.add(new Coordinate(0, 0));
+
+        controller.runCombatTurn();
     }
 
     @Then("el juego inicia en la versión {string}")
@@ -52,22 +90,20 @@ public class ControllerSteps {
         assertEquals(string, model.getVersion());
     }
 
+    @Then("la vista debe mostrar un error de {string}")
+    public void la_vista_debe_mostrar_un_error_de(String expectedMessage) {
+        assertTrue(view.capturedError(expectedMessage));
+    }
+
     @Then("la vista debe mostrar un mensaje de {string}")
     public void la_vista_debe_mostrar_un_mensaje_de(String expectedMessage) {
-        assertTrue(view.capturedError(expectedMessage));
+        assertTrue(view.capturedMessage(expectedMessage));
     }
 
     @Then("el modelo ubica una lancha del jugador {string} en la posición {string}")
     public void el_modelo_coloca_una_lancha_en_la_posición(String player, String position) {
-        String symbolAtPos = model.getSymbolsFinished(InputParser.parseCoordinate(position));
-
-        String expectedSymbol;
-        if (player.equals("uno")) {
-            expectedSymbol = "B1";
-        } else {
-            expectedSymbol = "B2";
-        }
-        assertEquals(expectedSymbol, symbolAtPos);
+        Coordinate pos = InputParser.parseCoordinate(position);
+        assertTrue(model.occupiedByPlayer(player, pos));
     }
 
 }
