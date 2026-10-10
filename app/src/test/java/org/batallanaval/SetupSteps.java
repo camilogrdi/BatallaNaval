@@ -4,23 +4,26 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.batallanaval.versionFactory.FirstVersionFactory;
-
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-public class BoatSetupSteps {
+public class SetupSteps {
     
-    GameModel model = new GameModel(new StandardBoard());
+    GameModel model;
     boolean success;
 
-    @Before
+    @Before("@setup_one")
     public void setUp() {
-        // 2. Dentro del método asignas los valores y llamas a otros métodos
         model = new GameModel(new StandardBoard());
-        model.setFactory( new FirstVersionFactory());
+        model.setVersion(new TestFactoryOne());
+    }
+
+    @Before("@setup_two")
+    public void setUpTwo() {
+        model = new GameModel(new StandardBoard());
+        model.setVersion(new TestFactoryTwo());
     }
 
     @Given("Un tablero del juego en el estado:")
@@ -28,16 +31,10 @@ public class BoatSetupSteps {
         TestHelper.configurarTableroDesdeString(model, docString);
     }
     
-    @When("el jugador {string} intenta colocar un barco {string} en la posición {string}")
-    public void el_jugador_intenta_colocar_un_barco_en_la_posicion(String jugador, String orientacion, String posicion) {
+    @When("el jugador {string} intenta colocar un barco en la posición {string}")
+    public void el_jugador_intenta_colocar_un_barco_en_la_posicion(String jugador, String posicion) {
         Coordinate pos = InputParser.parseCoordinate(posicion);
-        
-        if (orientacion.equals("horizontalmente")) {
-            success = model.placeShip(pos, Orientation.HORIZONTAL);
-        } else {
-            success = model.placeShip(pos, Orientation.VERTICAL);
-        }
-        
+        success = model.placeShip(pos, Orientation.HORIZONTAL);       
     }
     
     @Then("el modelo confirma la posición {string} como válida")
@@ -46,12 +43,17 @@ public class BoatSetupSteps {
     }
     
     @Then("el estado del tablero es el siguiente")
-    public void el_estado_del_tablero_es_el_siguiente(String docString) {
+    public void el_estado_del_tablero_es_el_siguiente(String docString) {        
         assertEquals(docString, TestHelper.generarStringDesdeModelo(model));
     }
 
     @Then("el modelo rechaza la posición {string} por colisión")
     public void el_modelo_rechaza_la_posición_por_colisión(String posicion) {
+        assertFalse(success);
+    }
+
+    @Then("el modelo rechaza la posición {string} por salirse del tablero")
+    public void rechaza(String possition) {
         assertFalse(success);
     }
     
