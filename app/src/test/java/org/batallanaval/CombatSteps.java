@@ -6,8 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.batallanaval.versionFactory.FirstVersionFactory;
 import org.batallanaval.versionFactory.FourthVersionFactory;
-import org.batallanaval.versionFactory.SecondVersionFactory;
-import org.batallanaval.versionFactory.ThirdVersionFactory;
 
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
@@ -33,7 +31,7 @@ public class CombatSteps {
     @Before("@version_tres")
     public void setupVersionTres() {
         model = new GameModel(new StandardBoard());
-        model.setVersion(new ThirdVersionFactory());
+        model.setVersion(new TestFactoryThree());
     }
 
     @Before("@version_cuatro")

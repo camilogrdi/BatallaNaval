@@ -1,11 +1,17 @@
 package org.batallanaval;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class TestHelper {
 
     public static void configurarTableroDesdeString(GameModel model, String docString) {
+        Set<Coordinate> p1Coords = new HashSet<>();
+        Set<Coordinate> p2Coords = new HashSet<>();
+        boolean turn = false;
+        
         String[] rows = docString.trim().split("\n");
         
         for (int r = 0; r < rows.length; r++) {
@@ -15,7 +21,20 @@ public class TestHelper {
                 String cell = cells[c];
                 if (!cell.equals("--")) {
                     int shipSize = model.sizeNextShip();
-                    model.placeShip(new Coordinate(r, c), Orientation.HORIZONTAL);
+                    Coordinate coord = new Coordinate(r, c);
+                    model.placeShip(coord, Orientation.HORIZONTAL);
+                    
+                    if (turn) {
+                        for (int cc = c; cc < c + shipSize; cc++) {
+                            p1Coords.add(new Coordinate(r, cc));
+                        }
+                    } else {
+                        for (int cc = c; cc < c + shipSize; cc++) {
+                            p2Coords.add(new Coordinate(r, cc));
+                        }
+                    }
+
+                    turn = !turn;
                     c += shipSize-1;
                 }
             }
@@ -29,10 +48,20 @@ public class TestHelper {
 
             for (int c = 0; c < cells.length; c++) {
                 String cell = cells[c];
-                if (cell.equals("X1")) {
-                    shotsP1.add(new Coordinate(r, c));
-                } else if (cell.equals("X2")) {
-                    shotsP2.add(new Coordinate(r, c));
+                if (cell.equals("XX")) {
+                    Coordinate x = new Coordinate(r, c);
+                    if (p1Coords.contains(x)) {
+                        shotsP1.add(x);
+                    } else if (p2Coords.contains(x)){
+                        shotsP2.add(x);
+                    }
+                } else if (cell.equals("HH")) {
+                    Coordinate h = new Coordinate(r, c);
+                    if (p1Coords.contains(h)) {
+                        shotsP1.add(h);
+                    } else if (p2Coords.contains(h)){
+                        shotsP2.add(h);
+                    }
                 }
             }
         }

@@ -9,20 +9,18 @@ import org.batallanaval.finishCriteria.FinishCriteria;
 import org.batallanaval.ship.Ship;
 import org.batallanaval.versionFactory.VersionFactory;
 
-public class GameModel implements Subject {
+public class GameModel implements Subject, Model {
     
     private Board board;
     private GamePhase phase = GamePhase.SETUP;
     private boolean turnPlayerOne = true;
     private Set<Coordinate> missedShots = new HashSet<>();
     
-    private GameVersion version;
     private FinishCriteria finishCriteria;
     private List<Ship> fleetPlayerOne;
     private List<Ship> fleetPlayerTwo;
 
     private List<Observer> observers = new ArrayList<>();
-
 
     public GameModel(Board board) {
         this.board = board;
@@ -40,22 +38,18 @@ public class GameModel implements Subject {
         }
     }
 
-    public void setFactory(VersionFactory factory) {
+    public void setVersion(VersionFactory factory) {
         this.finishCriteria = factory.createFinishCriteria();
         this.fleetPlayerOne = factory.createShips();
         this.fleetPlayerTwo = factory.createShips();
     }
 
-    public void setVersion(GameVersion version) {
-        this.version = version;
+    public void setPhase(GamePhase phase) {
+        this.phase = phase;
     }
 
     public GamePhase getPhase() {
         return this.phase;
-    }
-
-    public GameVersion getVersion() {
-        return this.version;
     }
 
     public boolean isTurnPlayerOne() {
@@ -186,17 +180,13 @@ public class GameModel implements Subject {
 
         if (sunkIn(position)) return "HH";
 
+        if (hitIn(position)) return "XX";
+
         if (occupies(fleetPlayerOne, position)) {
-            if (hitIn(position)) {
-                return "X2";
-            }
             Ship ship = getShipAt(fleetPlayerOne, position);
             return ship.piece() + "1";
         }
 
-        if (occupies(fleetPlayerTwo, position) && hitIn(position)) {
-            return "X1";
-        }
         Ship ship = getShipAt(fleetPlayerTwo, position);
         return ship.piece() + "2";
         
@@ -271,5 +261,11 @@ public class GameModel implements Subject {
 
     public Board getBoard() {
         return this.board;
+    }
+
+    public int sizeNextShip() {
+        List<Ship> activeFleet = turnPlayerOne ? fleetPlayerOne : fleetPlayerTwo;
+        Ship next = getNextPendingShip(activeFleet);
+        return next.size();
     }
 }
