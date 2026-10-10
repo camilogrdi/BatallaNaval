@@ -18,20 +18,20 @@ public class Main {
         GameView view = new GameView(model);
         GameController controller = new GameController(model, view);
 
-        GameVersion version = controller.selectVersion();
-        VersionFactory factory;
-        if (version == GameVersion.ONE) {
-            factory = new FirstVersionFactory();
-        } else if (version == GameVersion.TWO) {
-            factory = new SecondVersionFactory();
-        } else if (version == GameVersion.THREE) {
-            factory = new ThirdVersionFactory();
-        } else  {
-            factory = new FourthVersionFactory();
-        }
+        String version = controller.selectVersion();
         
-        model.setFactory(factory);
+        VersionFactory factory = switch (version) {
+            
+            case "ONE" -> new FirstVersionFactory();
+            
+            case "TWO" -> new SecondVersionFactory();
+            
+            case "THREE" -> new ThirdVersionFactory();
+            
+            default -> new FourthVersionFactory();
+        };
         
+        model.setVersion(factory);
         controller.start();
     }
 }
