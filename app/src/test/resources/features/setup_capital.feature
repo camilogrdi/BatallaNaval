@@ -49,4 +49,4 @@ Scenario: Capital se sale del tablero
 
     When el jugador "dos" intenta colocar un barco en la posición "G10"
     Then el modelo rechaza la posición "G10" por salirse del tablero
-    And el barco no se descuenta de la flota del jugador "dos"
+    And el turno sigue correspondiendo al jugador "dos"

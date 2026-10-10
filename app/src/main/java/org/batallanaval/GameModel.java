@@ -204,26 +204,6 @@ public class GameModel implements Subject, Model {
         return missedShots.contains(position);
     }
 
-    public int cantShipsLeftPlayerOne() {
-        int cant = 0;
-        
-        for (Ship s : fleetPlayerOne) {
-            if (s.isPlaced()) 
-                cant ++;
-        }
-        return cant;
-    }
-
-    public int cantShipsLeftPlayerTwo() {
-        int cant = 0;
-        
-        for (Ship s : fleetPlayerTwo) {
-            if (s.isPlaced()) 
-                cant ++;
-        }
-        return cant;
-    }
-
     public boolean sunkIn(Coordinate position) {
         for (int i = 0; i < fleetPlayerOne.size(); i++) {
             Ship shipOne = fleetPlayerOne.get(i);

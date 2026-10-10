@@ -50,4 +50,4 @@ Scenario: Intentar superponer barcos
 
     When el jugador "dos" intenta colocar un barco en la posición "E4"
     Then el modelo rechaza la posición "E5" por colisión
-    And el barco no se descuenta de la flota del jugador "dos"
+    And el turno sigue correspondiendo al jugador "dos"
