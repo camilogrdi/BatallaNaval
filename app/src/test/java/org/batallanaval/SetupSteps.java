@@ -57,12 +57,12 @@ public class SetupSteps {
         assertFalse(success);
     }
     
-    @Then("el barco no se descuenta de la flota del jugador {string}")
-    public void el_barco_no_se_descuenta_de_la_flota_pendiente_a_ubicar(String jugador) {
+    @Then("el turno sigue correspondiendo al jugador {string}")
+    public void el_turno_sigue_correspondiendo(String jugador) {
         if (jugador.equals("uno")) {
-            assertEquals(0, model.cantShipsLeftPlayerOne());
+            assertTrue(model.isTurnPlayerOne());
         } else {
-            assertEquals(0, model.cantShipsLeftPlayerTwo());
+            assertFalse(model.isTurnPlayerOne());
         }
     }
 
