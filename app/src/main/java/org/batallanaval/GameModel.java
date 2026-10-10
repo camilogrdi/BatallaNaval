@@ -173,7 +173,7 @@ public class GameModel implements Subject, Model {
         return false;
     }
 
-    public String getSymbolsFinished(Coordinate position) {
+    public String getSymbols(Coordinate position) {
         if (missedShotIn(position)) return "WW";
 
         if (!occupies(fleetPlayerOne, position) && !occupies(fleetPlayerTwo, position)) return "--";
@@ -198,22 +198,6 @@ public class GameModel implements Subject, Model {
             .filter(ship -> ship.occupies(position))
             .findAny()
             .orElseThrow(() -> new IllegalStateException("No existe un barco de la flota en la posición indicada"));
-    }
-
-    public String getSymbolsPlaying(Coordinate position) {
-        if (missedShotIn(position)) return "WW";
-
-        if (sunkIn(position)) return "HH";
-
-        if (occupies(fleetPlayerOne, position) && hitIn(position)) {
-                return "X2";
-        }
-
-        if (occupies(fleetPlayerTwo, position) && hitIn(position)) {
-            return "X1";
-        }
-
-        return "--";
     }
 
     private boolean missedShotIn(Coordinate position) {

@@ -39,7 +39,6 @@ public class TestModel implements Model {
         this.shipBuffer = shipStr;
     }
 
-    @Override
     public String getVersion() {
         return this.version;
     }
@@ -125,14 +124,11 @@ public class TestModel implements Model {
     }
 
     @Override
-    public String getSymbolsFinished(Coordinate position) {
+    public String getSymbols(Coordinate position) {
         throw new UnsupportedOperationException("Unimplemented method 'getSymbolsFinished'");
     }
 
-    @Override
-    public String getSymbolsPlaying(Coordinate position) {
-        throw new UnsupportedOperationException("Unimplemented method 'getSymbolsPlaying'");
-    }
+    
 
     
 }

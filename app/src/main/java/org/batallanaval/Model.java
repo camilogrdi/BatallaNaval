@@ -2,8 +2,6 @@ package org.batallanaval;
 
 public interface Model {
     
-    String getVersion();
-
     GamePhase getPhase();
 
     boolean isTurnPlayerOne();
@@ -14,7 +12,6 @@ public interface Model {
 
     Board getBoard();
 
-    String getSymbolsFinished(Coordinate position);
+    String getSymbols(Coordinate position);
 
-    String getSymbolsPlaying(Coordinate position);
 }

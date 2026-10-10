@@ -82,7 +82,7 @@ public class TestHelper {
         for (int r = 0; r < rows; r++) {
 
             for (int c = 0; c < cols; c++) {
-                String symbol = model.getSymbolsFinished(new Coordinate(r, c));
+                String symbol = model.getSymbols(new Coordinate(r, c));
                 sb.append(symbol);
                 if (c != cols-1) 
                     sb.append(" ");
