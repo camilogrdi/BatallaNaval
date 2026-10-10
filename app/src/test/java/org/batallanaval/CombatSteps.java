@@ -21,25 +21,25 @@ public class CombatSteps {
     @Before("@version_uno")
     public void setupVersionUno() {
         model = new GameModel(new StandardBoard());
-        model.setFactory( new FirstVersionFactory());
+        model.setVersion(new FirstVersionFactory());
     }
 
     @Before("@version_dos")
     public void setupVersionDos() {
         model = new GameModel(new StandardBoard());
-        model.setFactory( new SecondVersionFactory());
+        model.setVersion(new TestFactoryTwo());
     }
 
     @Before("@version_tres")
     public void setupVersionTres() {
         model = new GameModel(new StandardBoard());
-        model.setFactory( new ThirdVersionFactory());
+        model.setVersion(new ThirdVersionFactory());
     }
 
     @Before("@version_cuatro")
     public void setupVersionCuatroLanchas() {
         model = new GameModel(new StandardBoard());
-        model.setFactory( new FourthVersionFactory());
+        model.setVersion(new FourthVersionFactory());
     }
 
     @Given("el juego se encuentra en fase de PLAYING")
