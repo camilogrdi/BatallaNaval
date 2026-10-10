@@ -37,7 +37,7 @@ public class CombatSteps {
     @Before("@version_cuatro")
     public void setupVersionCuatroLanchas() {
         model = new GameModel(new StandardBoard());
-        model.setVersion(new FourthVersionFactory());
+        model.setVersion(new TestFactoryFour());
     }
 
     @Given("el juego se encuentra en fase de PLAYING")
