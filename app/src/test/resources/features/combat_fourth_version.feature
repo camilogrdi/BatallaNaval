@@ -22,4 +22,4 @@ Scenario: Ganador al hundir todos los cruceros del rival
     Then el modelo confirma el impacto en la posición "E7"
     And el barco del jugador "dos" se hunde en la posición "E7"
     And el juego termina con el jugador "uno" como ganador
-    And el juego pasa a la fase FINISHED
+    #And el juego pasa a la fase FINISHED

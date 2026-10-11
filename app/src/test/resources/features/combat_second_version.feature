@@ -56,4 +56,16 @@ Scenario: Hundimiento de capital que gana el juego
     Then el modelo confirma el impacto en la posición "H7"    
     And el barco del jugador "dos" se hunde en la posición "H7"
     And el juego termina con el jugador "uno" como ganador
-    And el juego pasa a la fase FINISHED
+    And el tablero queda en el siguiente estado:
+    """
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- A1 XX XX XX -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- HH HH HH HH --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    """

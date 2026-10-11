@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.batallanaval.versionFactory.FirstVersionFactory;
-import org.batallanaval.versionFactory.FourthVersionFactory;
 
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
@@ -102,10 +101,6 @@ public class CombatSteps {
         } else {
             assertFalse(model.isTurnPlayerOne());
         }
-    }
-
-    @Then("el juego pasa a la fase FINISHED")
-    public void el_juego_pasa_a_la_fase_finished() {
         assertEquals(GamePhase.FINISHED, model.getPhase());
     }
 

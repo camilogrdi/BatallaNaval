@@ -44,10 +44,6 @@ public class GameModel implements Subject, Model {
         this.fleetPlayerTwo = factory.createShips();
     }
 
-    public void setPhase(GamePhase phase) {
-        this.phase = phase;
-    }
-
     public GamePhase getPhase() {
         return this.phase;
     }
@@ -113,7 +109,7 @@ public class GameModel implements Subject, Model {
     }
 
     private void changeTurn() {
-        turnPlayerOne = turnPlayerOne ? false : true;
+        turnPlayerOne = !turnPlayerOne;
     }
 
     public boolean fireProjectile(Coordinate position) {

@@ -92,4 +92,16 @@ Scenario: Disparo que impacta un objetivo y gana el juego
     Then el modelo confirma el impacto en la posición "E5"
     And el barco del jugador "dos" se hunde en la posición "E5"
     And el juego termina con el jugador "uno" como ganador
-    And el juego pasa a la fase FINISHED
+    And el tablero queda en el siguiente estado:
+    """
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- B1 -- HH -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    """

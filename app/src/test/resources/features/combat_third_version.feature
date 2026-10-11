@@ -22,7 +22,19 @@ Scenario: Ganador al hundir todos los barcos del rival
     Then el modelo confirma el impacto en la posición "B2"
     And el barco del jugador "uno" se hunde en la posición "B2"
     And el juego termina con el jugador "dos" como ganador
-    And el juego pasa a la fase FINISHED
+    And el tablero queda en el siguiente estado:
+    """
+    -- -- -- -- -- -- -- -- -- --
+    -- HH HH HH -- -- S2 XX XX --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- HH HH HH -- -- XX XX S2 --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    A1 A1 A1 A1 -- -- A2 XX XX A2
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    """
 
 Scenario: Ganador al hundir el barco capital del rival
     Given Un tablero del juego con el siguiente estado:
@@ -45,5 +57,16 @@ Scenario: Ganador al hundir el barco capital del rival
     Then el modelo confirma el impacto en la posición "H8"
     And el barco del jugador "dos" se hunde en la posición "H8"
     And el juego termina con el jugador "uno" como ganador
-    And el juego pasa a la fase FINISHED
-    
+    And el tablero queda en el siguiente estado:
+    """
+    -- -- -- -- -- -- -- -- -- --
+    -- XX S1 XX -- -- S2 S2 S2 --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- S1 XX S1 -- -- S2 S2 S2 --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    A1 A1 A1 A1 -- -- HH HH HH HH
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    """
