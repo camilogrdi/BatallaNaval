@@ -1,4 +1,4 @@
 # Batalla naval
 
 
-![alt text](diagramaBatallaNaval.png)
+![alt text](batallaNavalDiagrama.png)
