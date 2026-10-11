@@ -14,7 +14,7 @@ Scenario Outline: Validar las diferentes versiones del juego seleccionadas por e
     | "4 "    | "FOUR"                           |
     | "10"    | "[ERROR] Versión no disponible." |
     | "0 1"   | "Formato inválido"               |
-    | null    | "Formato inválido"               |
+    | "null"  | "Formato inválido"               |
     
 
 Scenario Outline: Validar coordenadas introducidas por el usuario
@@ -32,7 +32,7 @@ Scenario Outline: Validar coordenadas introducidas por el usuario
     | "k1"       | "La fila debe ser una letra entre A y J."      |
     | "A"        | "Formato inválido. Usa Letra+Número (ej: A5)." |
     | "A10B"     | "Formato inválido. Usa Letra+Número (ej: A5)." |
-    | null       | "Formato inválido. Usa Letra+Número (ej: A5)." |
+    | "null"     | "Formato inválido. Usa Letra+Número (ej: A5)." |
 
 
 Scenario Outline: Validar orientación introducida por el usuario
@@ -41,6 +41,9 @@ Scenario Outline: Validar orientación introducida por el usuario
     Then la orientación es <resultado>
 
     Examples:
-    | orientacion | resultado    |
-    | "H"         | "HORIZONTAL" |
-    | "V"         | "VERTICAL"   |
+    | orientacion | resultado                                  |
+    | "H"         | "HORIZONTAL"                               |
+    | "V"         | "VERTICAL"                                 |
+    | "X"         | "Orientación inválida. Ingresa 'H' o 'V'." |
+    | " "         | "La orientación no puede estar vacía."     |
+    | "null"      | "La orientación no puede estar vacía."     |

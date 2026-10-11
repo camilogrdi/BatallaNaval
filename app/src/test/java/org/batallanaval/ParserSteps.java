@@ -24,8 +24,16 @@ public class ParserSteps {
         this.parser = new InputParser();
     }
 
+    @Given("el juego requiere validar la orientación indicada por el usuario")
+    public void el_juego_requiere_validar_la_orientación_indicada_por_el_usuario() {
+        this.parser = new InputParser();
+    }
+
     @When("el jugador ingresa {string} en la selección de versiones")
     public void el_jugador_ingresa_en_la_seleccion_de_versiones(String input) {
+        if (input.equals("null")) {
+            input = null;
+        }
         try {
             this.parsedInput = parser.parseVersion(input);
         } catch (Exception e) {
@@ -37,21 +45,11 @@ public class ParserSteps {
         }
     }
 
-    @When("el jugador ingresa null en la selección de versiones")
-    public void el_jugador_ingresa_null_en_la_seleccion_de_versiones() {
-         try {
-            this.parsedInput = parser.parseVersion(null);
-        } catch (Exception e) {
-            error = e;
-        }
-
-        if (error != null) {
-            this.parsedInput = error.getMessage();
-        }
-    }
-
     @When("el jugador ingresa {string} cuando se le pide una coordenada")
     public void el_jugador_ingresa_cuando_se_le_pide_una_coordenada(String string) {
+        if (string.equals("null")) {
+            string = null;
+        }
         Coordinate parsedCoord = null;
         try {
             parsedCoord = parser.parseCoordinate(string);
@@ -66,19 +64,22 @@ public class ParserSteps {
         }
     }
 
-    @When("el jugador ingresa null cuando se le pide una coordenada")
-    public void el_jugador_ingresa_null_cuando_se_le_pide_una_coordenada() {
-        Coordinate parsedCoord = null;
+    @When("el jugador ingresa {string} cuando se le pide una orientación")
+    public void el_jugador_ingresa_cuando_se_le_pide_una_orientación(String string) {
+        if (string.equals("null")) {
+            string = null;
+        }
+        Orientation parsedOrientation = null;
         try {
-            parsedCoord = parser.parseCoordinate(null);
-        } catch (Exception e){
+            parsedOrientation = parser.parseOrientation(string);
+        } catch (Exception e) {
             error = e;
         }
 
         if (error != null) {
             this.parsedInput = error.getMessage();
         } else {
-            this.parsedInput = parsedCoord.toString();
+            this.parsedInput = parsedOrientation.toString();
         }
     }
 
@@ -89,6 +90,11 @@ public class ParserSteps {
 
     @Then("la coordenada es {string}")
     public void la_coordenada_es(String string) {
+        assertEquals(parsedInput, string);
+    }
+
+    @Then("la orientación es {string}")
+    public void la_orientación_es(String string) {
         assertEquals(parsedInput, string);
     }
 
