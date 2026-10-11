@@ -1,4 +1,5 @@
 Feature: Funcionamiento del parser que traduce la entrada del usuario
+
 # Particionado de equivalencia (no pairwise, no base choice)
 
 Scenario Outline: Validar las diferentes versiones del juego seleccionadas por el usuario
