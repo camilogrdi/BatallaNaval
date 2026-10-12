@@ -223,10 +223,6 @@ public class GameModel implements Subject, Model {
         return false;
     }
 
-    void forcePlayingPhaseForTesting() {
-        this.phase = GamePhase.PLAYING;
-    }
-
     public Board getBoard() {
         return this.board;
     }

@@ -41,7 +41,7 @@ public class CombatSteps {
 
     @Given("el juego se encuentra en fase de PLAYING")
     public void el_juego_se_encuentra_en_fase_de_playing() {
-        model.forcePlayingPhaseForTesting();
+        model.setPhase(GamePhase.PLAYING);
     }
 
     @Given("es el turno del jugador {string}")

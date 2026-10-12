@@ -1,62 +1,65 @@
 package org.batallanaval;
 
 import java.io.InputStream;
+import java.io.PrintStream;
 import java.util.Scanner;
 
 public class GameView implements Observer, View {
     
     private final Scanner scanner;
+    private final PrintStream out;
     private final GameModel model; // referencia para consultar el estado
 
     public GameView(GameModel model) {
-        this(model, System.in);
+        this(model, System.in, System.out);
     }
 
     // constructor para tests
-    public GameView(GameModel model, InputStream inputStream) {
+    public GameView(GameModel model, InputStream inputStream, PrintStream out) {
         this.scanner = new Scanner(inputStream);
+        this.out = out;
         this.model = model;
         
         this.model.registerObserver(this); 
     }
 
     public String requestInput(String message) {
-        System.out.print(message);
+        out.print(message);
         return scanner.nextLine();
     }
 
     public void showMessage(String message) {
-        System.out.println(message);
+        out.println(message);
     }
 
     public void showError(String error) {
-        System.out.println("\n[ERROR] " + error + "\n");
+        out.println("\n[ERROR] " + error + "\n");
     }
 
     public void showWelcomeMessage() {
-        System.out.println("===================================");
-        System.out.println("            BATALLA NAVAL          ");
-        System.out.println("===================================\n");
+        out.println("===================================");
+        out.println("            BATALLA NAVAL          ");
+        out.println("===================================\n");
     }
 
     public void showExitMessage() {
-        System.out.println("\n===================================");
-        System.out.println("         FIN DE LA PARTIDA         ");
-        System.out.println("===================================");
+        out.println("\n===================================");
+        out.println("         FIN DE LA PARTIDA         ");
+        out.println("===================================");
         scanner.close();
     }
 
     public void showVersionMenu() {
-        System.out.println("\n===================================");
-        System.out.println("         SELECCIÓN DE VERSIÓN         ");
-        System.out.println("===================================\n");
-        System.out.println("[1] Flotas: 4x Lancha (B)" + 
+        out.println("\n===================================");
+        out.println("         SELECCIÓN DE VERSIÓN         ");
+        out.println("===================================\n");
+        out.println("[1] Flotas: 4x Lancha (B)" + 
             "\n    Gana el primero en destruir todos los barcos del enemigo\n");
-        System.out.println("[2] Flotas: 1x Lancha (B), 1x Crucero (CC), 1x Submarino (SSS), 1x Capital(AAAA)" + 
+        out.println("[2] Flotas: 1x Lancha (B), 1x Crucero (CC), 1x Submarino (SSS), 1x Capital(AAAA)" + 
             "\n    Gana el primero en destruir el barco capital enemigo\n");
-        System.out.println("[3] Flotas: 1x Lancha (B), 1x Crucero (CC), 1x Submarino (SSS), 1x Capital(AAAA)" + 
+        out.println("[3] Flotas: 1x Lancha (B), 1x Crucero (CC), 1x Submarino (SSS), 1x Capital(AAAA)" + 
             "\n    Gana el primero en destruir el barco capital del enemigo, o el primero en destruir el resto de los barcos del enemigo\n" );
-        System.out.println("[4] Flotas: 3x Crucero (CC), 2x Submarino (SSS)" + 
+        out.println("[4] Flotas: 3x Crucero (CC), 2x Submarino (SSS)" + 
             "\n    Gana el primero en destruir todos los cruceros del rival\n");
     }
 
@@ -65,7 +68,7 @@ public class GameView implements Observer, View {
     }
 
     private void drawBoard() {
-        System.out.println("\n--- ESTADO DEL TABLERO ---");
+        out.println("\n--- ESTADO DEL TABLERO ---");
         StringBuilder sb = new StringBuilder();
 
         int rows = model.getBoard().getRows();
@@ -90,6 +93,6 @@ public class GameView implements Observer, View {
             }
             sb.append("\n");
         }
-        System.out.println(sb);
+        out.println(sb);
     }
 }
