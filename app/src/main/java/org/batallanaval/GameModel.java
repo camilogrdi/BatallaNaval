@@ -44,12 +44,20 @@ public class GameModel implements Subject, Model {
         this.fleetPlayerTwo = factory.createShips();
     }
 
+    public void setPhase(GamePhase phase) {
+        this.phase = phase;
+    }
+
     public GamePhase getPhase() {
         return this.phase;
     }
 
     public boolean isTurnPlayerOne() {
         return this.turnPlayerOne;
+    }
+
+    public void setTurn(boolean turn) {
+        this.turnPlayerOne = turn;
     }
 
     public boolean placeShip(Coordinate position, Orientation orientation) {

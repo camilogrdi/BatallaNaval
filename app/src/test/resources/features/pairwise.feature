@@ -1,22 +1,18 @@
 Feature: test para el modelo del juego utilizando el criterio Pairwise coverage
 
-
-    
+Scenario Outline: Validar reglas de colocación de barcos (Pairwise)
+    Given el juego se encuentra en fase <fase>
+    And la flota del jugador se encuentra <estado_flota>
+    When el modelo registra un posicionamiento en una celda <estado_celda>
+    And el barco se ubica <ubicacion_barco>
+    Then la operación da como resultado <resultado>
 
     Examples:
-    | tiene_pendientes | posiciones_en_tablero | ocupada_enemigo | ocupada_amigo | fase     | orientacion | sector           | 
-    | True	           | True	               | True	         | True          | SETUP    | Horizontal  | Arriba izquierda |
-    | False	           | False	               | False	         | False	     | PLAYING	| Vertical    |	Arriba izquierda |
-    | False	           | False	               | True	         | True	         | FINISHED	| Horizontal  |	Arriba derecha   |
-    | True	           | True	               | False	         | False	     | FINISHED	| Vertical	  | Centro           | 
-    | False	           | True	               | False	         | False	     | SETUP	| Horizontal  | Abajo izquierda  |
-    | True	           | False	               | True	         | True	         | PLAYING	| Vertical    |	Abajo izquierda  |
-    | True	           | True	               | False	         | True	         | PLAYING	| Horizontal  | Abajo derecha    |
-    | False	           | False	               | True	         | False	     | SETUP	| Vertical	  | Abajo derecha    |
-    | True	           | True	               | False	         | False	     | SETUP    | Vertical	  | Arriba derecha   |
-    | False	           | False	               | True	         | True	         | SETUP    | Horizontal  | Centro           |
-    | True	           | True	               | True	         | True	         | FINISHED	| Horizontal  | Arriba izquierda |
-    | True	           | True	               | True	         | True	         | PLAYING	| Horizontal  | Arriba derecha   |
-    | True	           | True	               | True	         | True	         | PLAYING	| Horizontal  | Centro           |
-    | True	           | True	               | True	         | True	         | FINISHED	| Horizontal  | Abajo izquierda  |
-    | True	           | True	               | True	         | True	         | FINISHED	| Horizontal  | Abajo derecha    |
+    | ubicacion_barco      | estado_celda      | estado_flota | fase               | resultado |
+    | "Dentro del tablero" | "Libre"	       | "Con barcos" | "Setup"            | "true"    |
+    | "Fuera del tablero"  | "Ocupada enemigo" | "Sin barcos" | "Setup"            | "false"   |
+    | "Fuera del tablero"  | "Ocupada amigo"   | "Con barcos" | "Distinta a setup" | "false"   |
+    | "Dentro del tablero" | "Libre"           | "Sin barcos" | "Distinta a setup" | "false"   |
+    | "Dentro del tablero" | "Ocupada amigo"   | "Sin barcos" | "Setup"            | "false"   |
+    | "Dentro del tablero" | "Ocupada enemigo" | "Con barcos" | "Distinta a setup" | "false"   |
+    | "Fuera del tablero"  | "Libre"           | "Con barcos" | "Setup"            | "false"   |
