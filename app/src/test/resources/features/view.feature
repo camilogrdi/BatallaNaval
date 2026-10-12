@@ -10,3 +10,4 @@ Scenario Outline: Despliegue de diferentes mensajes útiles para los jugadores
     | "bienvenida"   | "BATALLA NAVAL"        |
     | "salida"       | "FIN DE LA PARTIDA"    |
     | "menu"         | "SELECCIÓN DE VERSIÓN" |
+    | "tablero"      | "ESTADO DEL TABLERO"   |

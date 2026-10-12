@@ -40,6 +40,8 @@ public class ViewSteps {
             view.showExitMessage();
         } else if (string.equals("menu")) {
             view.showVersionMenu();
+        } else if (string.equals("tablero")) {
+            view.update();
         }
     }
     
