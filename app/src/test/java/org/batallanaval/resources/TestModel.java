@@ -1,4 +1,4 @@
-package org.batallanaval;
+package org.batallanaval.resources;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -6,6 +6,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.batallanaval.Board;
+import org.batallanaval.Coordinate;
+import org.batallanaval.GamePhase;
+import org.batallanaval.Model;
+import org.batallanaval.Orientation;
 import org.batallanaval.orientation.HorizontalStrategy;
 import org.batallanaval.orientation.OrientationStrategy;
 import org.batallanaval.orientation.VerticalStrategy;
@@ -18,8 +23,8 @@ public class TestModel implements Model {
 
     boolean turnPlayerOne = true;
 
-    List<Coordinate> fakeFleetOne = new ArrayList<>();
-    List<Coordinate> fakeFleetTwo = new ArrayList<>();
+    public List<Coordinate> fakeFleetOne = new ArrayList<>();
+    public List<Coordinate> fakeFleetTwo = new ArrayList<>();
 
     String shipBuffer;
 

@@ -1,9 +1,11 @@
-package org.batallanaval;
+package org.batallanaval.resources;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
+
+import org.batallanaval.View;
 
 public class TestView implements View {
     private Queue<String> inputs = new LinkedList<>();

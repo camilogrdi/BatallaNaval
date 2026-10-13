@@ -3,6 +3,9 @@ package org.batallanaval;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.batallanaval.resources.TestModel;
+import org.batallanaval.resources.TestView;
+
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;

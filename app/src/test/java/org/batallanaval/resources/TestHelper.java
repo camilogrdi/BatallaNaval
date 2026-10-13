@@ -1,9 +1,13 @@
-package org.batallanaval;
+package org.batallanaval.resources;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import org.batallanaval.Coordinate;
+import org.batallanaval.GameModel;
+import org.batallanaval.Orientation;
 
 public class TestHelper {
 

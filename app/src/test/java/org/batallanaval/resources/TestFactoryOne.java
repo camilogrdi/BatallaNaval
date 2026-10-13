@@ -1,23 +1,23 @@
-package org.batallanaval;
+package org.batallanaval.resources;
 
 import java.util.List;
 
-import org.batallanaval.finishCriteria.DestroyCapital;
+import org.batallanaval.finishCriteria.DestroyAll;
 import org.batallanaval.finishCriteria.FinishCriteria;
-import org.batallanaval.ship.Capital;
+import org.batallanaval.ship.Boat;
 import org.batallanaval.ship.Ship;
 import org.batallanaval.versionFactory.VersionFactory;
 
-public class TestFactoryTwo implements VersionFactory {
+public class TestFactoryOne implements VersionFactory {
 
     @Override
     public List<Ship> createShips() {
-        return List.of(new Capital());
+        return List.of(new Boat(), new Boat());
     }
 
     @Override
     public FinishCriteria createFinishCriteria() {
-        return new DestroyCapital();
+        return new DestroyAll();
     }
     
 }

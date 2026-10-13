@@ -1,4 +1,4 @@
-package org.batallanaval;
+package org.batallanaval.resources;
 
 import java.util.ArrayList;
 import java.util.List;
