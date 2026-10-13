@@ -72,15 +72,13 @@ public class PlacePairwiseSteps {
 
     @Then("la operación da como resultado {string}")
     public void la_operación_da_como_resultado(String string) {
-        if (error != null) {
-            assertEquals("No se puede posicionar un barco en una fase distinta a SETUP", error.getMessage());
-        }
         if (string.equals("true")) {
             assertTrue(result);
-        } else {
+        } else if (string.equals("false")) {
             assertFalse(result);
+        } else if (string.equals("Exception")) {
+            assertEquals("No se puede posicionar un barco en una fase distinta a SETUP", error.getMessage());
         }
-        
     }
 
 }
