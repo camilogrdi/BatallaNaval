@@ -189,14 +189,16 @@ public class GameModel implements Subject, Model {
         
         if (hitIn(position)) return "XX";
         
-        if (occupies(fleetPlayerOne, position)) {
-            Ship ship = getShipAt(fleetPlayerOne, position);
-            return ship.piece() + "1";
-        }
-        
-        if (occupies(fleetPlayerTwo, position)) {
-            Ship ship = getShipAt(fleetPlayerTwo, position);
-            return ship.piece() + "2";
+        if (phase.equals(GamePhase.FINISHED)) {
+            if (occupies(fleetPlayerOne, position)) {
+                Ship ship = getShipAt(fleetPlayerOne, position);
+                return ship.piece() + "1";
+            }
+            
+            if (occupies(fleetPlayerTwo, position)) {
+                Ship ship = getShipAt(fleetPlayerTwo, position);
+                return ship.piece() + "2";
+            }
         }
         
         return "--";

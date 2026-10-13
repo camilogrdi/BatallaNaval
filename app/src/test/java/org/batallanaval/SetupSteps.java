@@ -48,6 +48,7 @@ public class SetupSteps {
     
     @Then("el estado del tablero es el siguiente")
     public void el_estado_del_tablero_es_el_siguiente(String docString) {        
+        model.setPhase(GamePhase.FINISHED);
         assertEquals(docString, TestHelper.generarStringDesdeModelo(model));
     }
 

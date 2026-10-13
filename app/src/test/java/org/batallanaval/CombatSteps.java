@@ -95,6 +95,7 @@ public class CombatSteps {
 
     @Then("el tablero queda en el siguiente estado:")
     public void el_tablero_queda_en_el_siguiente_estado(String docString) {
+        model.setPhase(GamePhase.FINISHED);
         assertEquals(docString, TestHelper.generarStringDesdeModelo(model));
     }
 
