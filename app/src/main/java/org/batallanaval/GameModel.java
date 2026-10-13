@@ -182,6 +182,42 @@ public class GameModel implements Subject, Model {
         return false;
     }
 
+    public String getBoardString() {
+        StringBuilder sb = new StringBuilder();
+
+        int rows = board.getRows();
+        int cols = board.getColumns();
+
+        int rowChar = 65;
+
+        for (int row = 0; row <= rows; row++) {
+            for (int col = 0; col <= cols; col++) {
+                if (row == 0 && col == 0) {
+                    sb.append("  ");
+                } else if (col == 0) {
+                    sb.append((char) rowChar + "  ");
+                    rowChar++;
+                } else if (row == 0) {
+                    sb.append(String.format("%2d ", col));
+                } else {
+                    Coordinate coord = new Coordinate(row - 1, col - 1);
+                    sb.append(getSymbols(coord)).append(" ");
+                }
+                
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
+
+    public int getBoardRows() {
+        return this.board.getRows();
+    }
+
+    public int getBoardColumns() {
+        return this.board.getColumns();
+    }
+
     public String getSymbols(Coordinate position) {
         if (missedShotIn(position)) return "WW";
         
@@ -229,10 +265,6 @@ public class GameModel implements Subject, Model {
             }
         }
         return false;
-    }
-
-    public Board getBoard() {
-        return this.board;
     }
 
     public int sizeNextShip() {

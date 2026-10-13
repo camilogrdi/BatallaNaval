@@ -10,8 +10,6 @@ public interface Model {
 
     boolean fireProjectile(Coordinate position);
 
-    Board getBoard();
-
     String getSymbols(Coordinate position);
 
 }

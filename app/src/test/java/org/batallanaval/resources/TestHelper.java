@@ -80,8 +80,8 @@ public class TestHelper {
 
     public static String generarStringDesdeModelo(GameModel model) {
         StringBuilder sb = new StringBuilder();
-        int rows = model.getBoard().getRows();
-        int cols = model.getBoard().getColumns();
+        int rows = model.getBoardRows();
+        int cols = model.getBoardColumns();
 
         for (int r = 0; r < rows; r++) {
 

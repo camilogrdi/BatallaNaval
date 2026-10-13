@@ -69,30 +69,6 @@ public class GameView implements Observer, View {
 
     private void drawBoard() {
         out.println("\n--- ESTADO DEL TABLERO ---");
-        StringBuilder sb = new StringBuilder();
-
-        int rows = model.getBoard().getRows();
-        int cols = model.getBoard().getColumns();
-
-        int rowChar = 65;
-
-        for (int row = 0; row <= rows; row++) {
-            for (int col = 0; col <= cols; col++) {
-                if (row == 0 && col == 0) {
-                    sb.append("  ");
-                } else if (col == 0) {
-                    sb.append((char) rowChar + "  ");
-                    rowChar++;
-                } else if (row == 0) {
-                    sb.append(String.format("%2d ", col));
-                } else {
-                    Coordinate coord = new Coordinate(row - 1, col - 1);
-                    sb.append(model.getSymbols(coord)).append(" ");
-                }
-                
-            }
-            sb.append("\n");
-        }
-        out.println(sb);
+        out.println(model.getBoardString());
     }
 }

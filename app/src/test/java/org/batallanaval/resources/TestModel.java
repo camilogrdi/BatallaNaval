@@ -120,16 +120,8 @@ public class TestModel implements Model {
     }
 
     @Override
-    public Board getBoard() {
-        return this.board;
-    }
-
-    @Override
     public String getSymbols(Coordinate position) {
         throw new UnsupportedOperationException("Unimplemented method 'getSymbolsFinished'");
     }
 
-    
-
-    
 }
