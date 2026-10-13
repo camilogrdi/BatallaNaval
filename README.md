@@ -13,7 +13,7 @@ El juego cuenta con 4 versiones distintas, cada una varía en cuanto a la config
 de las flotas y el criterio utilizado para determinar el ganador.
 
 
-Los barcos disponibles son los siguientes:
+#### Los barcos disponibles son los siguientes:
     
 - Lancha
     - Ocupa 1 casillero en el tablero
@@ -32,7 +32,7 @@ Todos los barcos pueden colocarse de manera vertical u horizontal (la orientaci�
 indiferente para las lanchas).
 
 
-Los criterios de finalización disponibles son los siguientes:
+#### Los criterios de finalización disponibles son los siguientes:
 
 - Destruir todos:
     - El jugador que logre destruir todos los barcos pertenecientes a la flota del
@@ -46,7 +46,7 @@ Los criterios de finalización disponibles son los siguientes:
     - El jugador que logre destruir todos los cruceros del rival gana el juego
 
 
-El juego combina los diferentes elementos definidos anteriormente en cuatro configuraciones:
+#### El juego combina los diferentes elementos definidos anteriormente en cuatro configuraciones:
 
 - Versión 1:
     - Flota: 5x Lancha
@@ -62,7 +62,7 @@ El juego combina los diferentes elementos definidos anteriormente en cuatro conf
     - Criterio: Destruir cruceros
 
 
-Otras representaciones visuales presentes en el juego:
+#### Otras representaciones visuales presentes en el juego:
 
 - Casilleros donde no se registra ninguna interacción: 
     - "--"
