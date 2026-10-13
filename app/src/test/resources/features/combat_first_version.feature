@@ -1,5 +1,6 @@
 @version_uno
 Feature: Combate de la primera versión del juego
+    El jugador que destruye todos los barcos del rival gana el juego
 
 Scenario: Disparo que no impacta un objetivo
     Given Un tablero del juego con el siguiente estado:
@@ -18,17 +19,17 @@ Scenario: Disparo que no impacta un objetivo
     And el juego se encuentra en fase de PLAYING
     And es el turno del jugador "uno"
 
-    When el jugador "uno" dispara a la posición "A5"
-    Then el modelo descarta el impacto en la posición "A5"
+    When el jugador "uno" dispara a la posición "E2"
+    Then el modelo descarta el impacto en la posición "E2"
     And pasa a ser turno del jugador "dos"
     And el tablero queda en el siguiente estado:
 
     """
-    -- -- -- -- WW -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
-    -- -- -- -- B1 -- -- B2 -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- WW -- -- B1 -- -- B2 -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --

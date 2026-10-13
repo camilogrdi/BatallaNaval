@@ -1,5 +1,6 @@
 @version_dos
 Feature: Combate de la segunda versión del juego
+    El jugador que destruye el barco capital del enemigo gana el juego
 
 Scenario: Disparo que impacta un capital
     Given Un tablero del juego con el siguiente estado:

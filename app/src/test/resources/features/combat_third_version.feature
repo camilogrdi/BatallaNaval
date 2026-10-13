@@ -1,7 +1,9 @@
 @version_tres
 Feature: Combate de la tercera versión del juego
+    El jugador que destruye el barco capital del rival, o
+    destruye los demás barcos que no son capital, gana el juego
 
-Scenario: Ganador al hundir todos los barcos del rival
+Scenario: Ganador al hundir todos los barcos no capitales del rival
     Given Un tablero del juego con el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --

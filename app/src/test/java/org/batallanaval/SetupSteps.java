@@ -56,7 +56,7 @@ public class SetupSteps {
         assertFalse(success);
     }
 
-    @Then("el modelo rechaza la posición {string} por salirse del tablero")
+    @Then("el modelo rechaza la posición {string} porque el barco sale del tablero")
     public void rechaza(String possition) {
         assertFalse(success);
     }

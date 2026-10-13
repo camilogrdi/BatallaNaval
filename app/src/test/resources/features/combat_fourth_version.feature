@@ -1,5 +1,6 @@
 @version_cuatro
 Feature: Combate de la cuarta versión del juego
+    El jugador que destruye todos los cruceros del rival gana el juego
 
 Scenario: Ganador al hundir todos los cruceros del rival
     Given Un tablero del juego con el siguiente estado:
