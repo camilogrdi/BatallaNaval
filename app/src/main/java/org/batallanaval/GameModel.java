@@ -65,7 +65,7 @@ public class GameModel implements Subject, Model {
             throw new IllegalStateException("No se puede posicionar un barco en una fase distinta a SETUP");
         }
 
-        List<Ship> activeFleet = turnPlayerOne ? fleetPlayerOne : fleetPlayerTwo;
+        List<Ship> activeFleet = getActiveFleet();
 
         if (!hasPendingShips(activeFleet)) {
             return false;
@@ -93,6 +93,14 @@ public class GameModel implements Subject, Model {
         changeTurn();
         notifyObserver();
         return true;
+    }
+
+    private List<Ship> getActiveFleet() {
+        return turnPlayerOne ? fleetPlayerOne : fleetPlayerTwo;
+    }
+
+    private List<Ship> getWaitingFleet() {
+        return turnPlayerOne ? fleetPlayerTwo : fleetPlayerOne;
     }
 
     private boolean hasPendingShips(List<Ship> fleet) {
@@ -124,12 +132,9 @@ public class GameModel implements Subject, Model {
         if (phase != GamePhase.PLAYING) {
             throw new IllegalStateException("No se puede disparar proyectiles en una fase distinta a PLAYING");
         }
-        if (!board.isValidPosition(position)) {
-            throw new IllegalArgumentException("Posición ilegal");
-        }
 
-        List<Ship> attackedFleet = turnPlayerOne ? fleetPlayerTwo : fleetPlayerOne;
-        List<Ship> shootingFleet = turnPlayerOne ? fleetPlayerOne : fleetPlayerTwo;
+        List<Ship> attackedFleet = getWaitingFleet();
+        List<Ship> shootingFleet = getActiveFleet();
 
         boolean hit = recordAttack(attackedFleet, position);
         
@@ -179,21 +184,22 @@ public class GameModel implements Subject, Model {
 
     public String getSymbols(Coordinate position) {
         if (missedShotIn(position)) return "WW";
-
-        if (!occupies(fleetPlayerOne, position) && !occupies(fleetPlayerTwo, position)) return "--";
-
+        
         if (sunkIn(position)) return "HH";
-
+        
         if (hitIn(position)) return "XX";
-
+        
         if (occupies(fleetPlayerOne, position)) {
             Ship ship = getShipAt(fleetPlayerOne, position);
             return ship.piece() + "1";
         }
-
-        Ship ship = getShipAt(fleetPlayerTwo, position);
-        return ship.piece() + "2";
         
+        if (occupies(fleetPlayerTwo, position)) {
+            Ship ship = getShipAt(fleetPlayerTwo, position);
+            return ship.piece() + "2";
+        }
+        
+        return "--";
     }
 
     private Ship getShipAt(List<Ship> fleet, Coordinate position) {
@@ -228,7 +234,7 @@ public class GameModel implements Subject, Model {
     }
 
     public int sizeNextShip() {
-        List<Ship> activeFleet = turnPlayerOne ? fleetPlayerOne : fleetPlayerTwo;
+        List<Ship> activeFleet = getActiveFleet();
         Ship next = getNextPendingShip(activeFleet);
         return next.size();
     }

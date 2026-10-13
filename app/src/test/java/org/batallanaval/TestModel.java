@@ -96,11 +96,7 @@ public class TestModel implements Model {
     }
 
     private void changeTurn() {
-        if (turnPlayerOne) {
-            this.turnPlayerOne = false;
-        } else {
-            this.turnPlayerOne = true;
-        }
+        turnPlayerOne = !turnPlayerOne;
     }
 
     public boolean occupiedByPlayer(String player, Coordinate position) {

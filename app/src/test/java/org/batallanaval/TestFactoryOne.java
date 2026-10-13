@@ -12,7 +12,7 @@ public class TestFactoryOne implements VersionFactory {
 
     @Override
     public List<Ship> createShips() {
-        return List.of(new Boat());
+        return List.of(new Boat(), new Boat());
     }
 
     @Override
