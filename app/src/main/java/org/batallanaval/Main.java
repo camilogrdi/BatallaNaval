@@ -28,7 +28,9 @@ public class Main {
             
             case "THREE" -> new ThirdVersionFactory();
             
-            default -> new FourthVersionFactory();
+            case "FOUR" -> new FourthVersionFactory();
+
+            default -> throw new IllegalArgumentException("Versión del juego no soportada en Main.");
         };
         
         model.setVersion(factory);
