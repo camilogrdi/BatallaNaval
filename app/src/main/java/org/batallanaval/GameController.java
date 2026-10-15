@@ -2,10 +2,10 @@ package org.batallanaval;
 
 public class GameController {
     
-    private final Model model;
+    private final GameModel model;
     private final View view;
 
-    public GameController(Model model, View view) {
+    public GameController(GameModel model, View view) {
         this.model = model;
         this.view = view;
     }

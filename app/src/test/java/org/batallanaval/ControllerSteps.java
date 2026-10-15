@@ -3,8 +3,15 @@ package org.batallanaval;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.batallanaval.resources.TestModel;
+import org.batallanaval.resources.TestFactoryFour;
+import org.batallanaval.resources.TestFactoryOne;
+import org.batallanaval.resources.TestHelper;
 import org.batallanaval.resources.TestView;
+import org.batallanaval.versionFactory.FirstVersionFactory;
+import org.batallanaval.versionFactory.FourthVersionFactory;
+import org.batallanaval.versionFactory.SecondVersionFactory;
+import org.batallanaval.versionFactory.ThirdVersionFactory;
+import org.batallanaval.versionFactory.VersionFactory;
 
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -12,32 +19,34 @@ import io.cucumber.java.en.When;
 
 public class ControllerSteps {
 
-    private TestModel model;
     private TestView view;
     private GameController controller;
 
-    @Given("un modelo del juego versión {string} en fase SETUP")
-    public void un_modelo_del_juego_en_fase_setup(String version) {
-        this.model = new TestModel(new StandardBoard());
+    private GameModel model;
+    private VersionFactory factory;
+    Exception error;
+
+    @Given("un modelo del juego versión uno en el siguiente estado:")
+    public void un_modelo_del_juego_versión_uno(String board) {
+        this.model = new GameModel(new StandardBoard());
+        this.model.setVersion(new TestFactoryOne());
         this.view = new TestView();
         this.controller = new GameController(model, view);
-
-        model.setVersion( version);
+        TestHelper.configurarTableroDesdeString(model, board);
     }
 
-    @Given("un modelo del juego versión {string} en fase PLAYING")
-    public void un_modelo_del_juego_versión_en_fase_playing(String string) {
-        this.model = new TestModel(new StandardBoard());
+    @Given("un modelo del juego versión cuatro en el siguiente estado:")
+    public void un_modelo_del_juego_versión_cuatro(String board) {
+        this.model = new GameModel(new StandardBoard());
+        this.model.setVersion(new TestFactoryFour());
         this.view = new TestView();
         this.controller = new GameController(model, view);
-
-        model.setVersion(string);
-        model.setPhase(GamePhase.PLAYING);
+        TestHelper.configurarTableroDesdeString(model, board);
     }
 
     @Given("un modelo del juego sin ninguna versión seleccionada")
     public void un_modelo_del_juego_versión_sin_ninguna_versión_seleccionada() {
-        this.model = new TestModel(new StandardBoard());
+        this.model = new GameModel(new StandardBoard());
         this.view = new TestView();
         this.controller = new GameController(model, view);
     }
@@ -47,24 +56,29 @@ public class ControllerSteps {
         view.enqueueInput(input);
         view.enqueueInput("1"); // if input is not valid, breaks the loop so the test can finish
 
-        String selectedVersion = controller.selectVersion();
-        
-        model.setVersion(selectedVersion); 
+        String version = "";
+        version = controller.selectVersion();
+        this.factory = switch (version) {
+            case "ONE" -> new FirstVersionFactory();
+            case "TWO" -> new SecondVersionFactory();
+            case "THREE" -> new ThirdVersionFactory();
+            default -> new FourthVersionFactory();
+        };
+
+        model.setVersion(this.factory);
     }
 
-    @When("el jugador {string} intenta colocar {string} en la posición {string} con orientación {string}")
-    public void el_jugador_intenta_colocar_en_la_posición(String player, String boat,  String input, String orientation) {
+    @When("el jugador {string} intenta colocar un barco en la posición {string} con orientación {string}")
+    public void el_jugador_intenta_colocar_en_la_posición(String player, String input, String orientation) {
         view.enqueueInput(input);
         view.enqueueInput(orientation);
-
-        model.feedShipBuffer(boat);
 
         controller.runSetupTurn();
     }
 
-    @When("el jugador {string} dispara a una posición vacía")
-    public void el_jugador_dispara_a_una_posición_vacía(String player) {
-        view.enqueueInput("A1");
+    @When("el jugador {string} dispara a la posición: {string}")
+    public void el_jugador_dispara_a_una_posición_vacía(String player, String position) {
+        view.enqueueInput(position);
         if (player.equals("uno")) {
             model.setTurn(true);
         } else {
@@ -74,39 +88,25 @@ public class ControllerSteps {
         controller.runCombatTurn();
     }
 
-    @When("el jugador {string} dispara a una posición ocupada")
-    public void el_jugador_dispara_a_una_posición_ocupada(String player) {
-        if (player.equals("uno")) {
-            model.setTurn(true);
-        } else {
-            model.setTurn(false);
-        }
-        
-        view.enqueueInput("A1");
-        model.fakeFleetOne.add(new Coordinate(0, 0));
-
-        controller.runCombatTurn();
+    @Then("el juego inicia en la versión uno")
+    public void el_juego_inicia_en_la_version() {
+        assertTrue(this.factory instanceof FirstVersionFactory);
     }
-
-    @Then("el juego inicia en la versión {string}")
-    public void el_juego_inicia_en_la_version(String string) {
-        assertEquals(string, model.getVersion());
-    }
-
-    @Then("la vista debe mostrar un error de {string}")
-    public void la_vista_debe_mostrar_un_error_de(String expectedMessage) {
+    
+    @Then("la vista debe mostrar el siguiente error:")
+    public void la_vista_debe_mostrar_el_siguiente_error(String expectedMessage) {
         assertTrue(view.capturedError(expectedMessage));
     }
 
-    @Then("la vista debe mostrar un mensaje de {string}")
+    @Then("la vista debe mostrar el siguiente mensaje:")
     public void la_vista_debe_mostrar_un_mensaje_de(String expectedMessage) {
         assertTrue(view.capturedMessage(expectedMessage));
     }
 
-    @Then("el modelo ubica una lancha del jugador {string} en la posición {string}")
-    public void el_modelo_coloca_una_lancha_en_la_posición(String player, String position) {
-        Coordinate pos = InputParser.parseCoordinate(position);
-        assertTrue(model.occupiedByPlayer(player, pos));
+    @Then("el estado del juego es el siguiente:")
+    public void el_estado_del_juego_es_el_siguiente(String board) {
+        model.setPhase(GamePhase.FINISHED);
+        assertEquals(board, TestHelper.generarStringDesdeModelo(model));
     }
 
 }

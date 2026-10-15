@@ -9,7 +9,7 @@ import org.batallanaval.finishCriteria.FinishCriteria;
 import org.batallanaval.ship.Ship;
 import org.batallanaval.versionFactory.VersionFactory;
 
-public class GameModel implements Subject, Model {
+public class GameModel implements Subject {
     
     private Board board;
     private GamePhase phase = GamePhase.SETUP;

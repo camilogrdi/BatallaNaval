@@ -53,7 +53,7 @@ public class GameView implements Observer, View {
         out.println("\n===================================");
         out.println("         SELECCIÓN DE VERSIÓN         ");
         out.println("===================================\n");
-        out.println("[1] Flotas: 4x Lancha (B)" + 
+        out.println("[1] Flotas: 5x Lancha (B)" + 
             "\n    Gana el primero en destruir todos los barcos del enemigo\n");
         out.println("[2] Flotas: 1x Lancha (B), 1x Crucero (CC), 1x Submarino (SSS), 1x Capital(AAAA)" + 
             "\n    Gana el primero en destruir el barco capital enemigo\n");
