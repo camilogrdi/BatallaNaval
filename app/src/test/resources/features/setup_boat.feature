@@ -17,7 +17,7 @@ Scenario: Colocar barco válido
     """
 
     When el jugador "dos" intenta colocar un barco en la posición "E7"
-    Then el modelo confirma la posición "E7" como válida
+    Then el modelo confirma la posición como válida
     And el estado del tablero es el siguiente
     """
     -- -- -- -- -- -- -- -- -- --
@@ -49,5 +49,19 @@ Scenario: Intentar superponer barcos
     """
 
     When el jugador "dos" intenta colocar un barco en la posición "E4"
-    Then el modelo rechaza la posición "E5" por colisión
+    Then el modelo rechaza la posición por colisión
+    And el estado del tablero es el siguiente
+    """
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- B1 -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    """
+    
     And el turno sigue correspondiendo al jugador "dos"

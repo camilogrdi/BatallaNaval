@@ -32,7 +32,7 @@ public class SetupSteps {
 
     @Given("Un tablero del juego en el estado:")
     public void un_tablero_del_juego_en_el_estado(String docString) {
-        TestHelper.configurarTableroDesdeString(model, docString);
+        TestHelper.setBoardFromString(model, docString);
     }
     
     @When("el jugador {string} intenta colocar un barco en la posición {string}")
@@ -41,24 +41,23 @@ public class SetupSteps {
         success = model.placeShip(pos, Orientation.HORIZONTAL);       
     }
     
-    @Then("el modelo confirma la posición {string} como válida")
-    public void la_posición_es_válida(String posicion) {
+    @Then("el modelo confirma la posición como válida")
+    public void la_posición_es_válida() {
         assertTrue(success);
     }
     
     @Then("el estado del tablero es el siguiente")
     public void el_estado_del_tablero_es_el_siguiente(String docString) {        
-        model.setPhase(GamePhase.FINISHED);
-        assertEquals(docString, TestHelper.generarStringDesdeModelo(model));
+        assertEquals(docString, TestHelper.generateStringFromModel(model));
     }
 
-    @Then("el modelo rechaza la posición {string} por colisión")
-    public void el_modelo_rechaza_la_posición_por_colisión(String posicion) {
+    @Then("el modelo rechaza la posición por colisión")
+    public void el_modelo_rechaza_la_posición_por_colisión() {
         assertFalse(success);
     }
 
-    @Then("el modelo rechaza la posición {string} porque el barco sale del tablero")
-    public void rechaza(String possition) {
+    @Then("el modelo rechaza la posición porque el barco sale del tablero")
+    public void rechaza() {
         assertFalse(success);
     }
     
