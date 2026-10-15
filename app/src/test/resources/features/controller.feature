@@ -73,6 +73,20 @@ Scenario: El controlador rechaza una coordenada porque está ocupada
     Posición inválida. El barco choca con otro o se sale del tablero.
     """
 
+    And el estado del juego es el siguiente:
+    """
+    B1 -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    """
+
 Scenario: El controlador rechaza una coordenada porque el crucero se sale del tablero
     Given un modelo del juego versión cuatro en el siguiente estado:
     """
@@ -93,6 +107,20 @@ Scenario: El controlador rechaza una coordenada porque el crucero se sale del ta
     
     """
     Posición inválida. El barco choca con otro o se sale del tablero.
+    """
+    
+    And el estado del juego es el siguiente:
+    """
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
     """
 
 Scenario: El controlador encarga un disparo que no produce un impacto
@@ -115,6 +143,20 @@ Scenario: El controlador encarga un disparo que no produce un impacto
 
     """
     Agua!
+    """
+
+    And el estado del juego es el siguiente:
+    """
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- B1 -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- B2 -- --
+    -- -- -- -- WW -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- B1 -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- B2 -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
     """
 
 Scenario: El controlador encarga un disparo que produce un impacto
