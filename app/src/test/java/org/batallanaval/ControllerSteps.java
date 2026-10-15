@@ -32,7 +32,7 @@ public class ControllerSteps {
         this.model.setVersion(new TestFactoryOne());
         this.view = new TestView();
         this.controller = new GameController(model, view);
-        TestHelper.configurarTableroDesdeString(model, board);
+        TestHelper.setBoardFromString(model, board);
     }
 
     @Given("un modelo del juego versión cuatro en el siguiente estado:")
@@ -41,7 +41,7 @@ public class ControllerSteps {
         this.model.setVersion(new TestFactoryFour());
         this.view = new TestView();
         this.controller = new GameController(model, view);
-        TestHelper.configurarTableroDesdeString(model, board);
+        TestHelper.setBoardFromString(model, board);
     }
 
     @Given("un modelo del juego sin ninguna versión seleccionada")
@@ -105,8 +105,7 @@ public class ControllerSteps {
 
     @Then("el estado del juego es el siguiente:")
     public void el_estado_del_juego_es_el_siguiente(String board) {
-        model.setPhase(GamePhase.FINISHED);
-        assertEquals(board, TestHelper.generarStringDesdeModelo(model));
+        assertEquals(board, TestHelper.generateStringFromModel(model));
     }
 
 }

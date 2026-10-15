@@ -11,7 +11,7 @@ import org.batallanaval.Orientation;
 
 public class TestHelper {
 
-    public static void configurarTableroDesdeString(GameModel model, String docString) {
+    public static void setBoardFromString(GameModel model, String docString) {
         Set<Coordinate> p1Coords = new HashSet<>();
         Set<Coordinate> p2Coords = new HashSet<>();
         boolean turn = false;
@@ -78,7 +78,7 @@ public class TestHelper {
         }
     }
 
-    public static String generarStringDesdeModelo(GameModel model) {
+    public static String generateStringFromModel(GameModel model) {
         StringBuilder sb = new StringBuilder();
         int rows = model.getBoardRows();
         int cols = model.getBoardColumns();
@@ -86,7 +86,7 @@ public class TestHelper {
         for (int r = 0; r < rows; r++) {
 
             for (int c = 0; c < cols; c++) {
-                String symbol = model.getSymbols(new Coordinate(r, c));
+                String symbol = model.getSymbolTesting(new Coordinate(r, c));
                 sb.append(symbol);
                 if (c != cols-1) 
                     sb.append(" ");

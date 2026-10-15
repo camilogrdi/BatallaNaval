@@ -60,7 +60,7 @@ public class CombatSteps {
 
     @Given("Un tablero del juego con el siguiente estado:")
     public void un_tablero_del_juego_con_el_siguiente_estado(String docString) {
-        TestHelper.configurarTableroDesdeString(model, docString);
+        TestHelper.setBoardFromString(model, docString);
     }
 
     @When("el jugador {string} dispara a la posición {string}")
@@ -95,8 +95,7 @@ public class CombatSteps {
 
     @Then("el tablero queda en el siguiente estado:")
     public void el_tablero_queda_en_el_siguiente_estado(String docString) {
-        model.setPhase(GamePhase.FINISHED);
-        assertEquals(docString, TestHelper.generarStringDesdeModelo(model));
+        assertEquals(docString, TestHelper.generateStringFromModel(model));
     }
 
     @Then("el juego termina con el jugador {string} como ganador")

@@ -201,7 +201,7 @@ public class GameModel implements Subject {
                     sb.append(String.format("%2d ", col));
                 } else {
                     Coordinate coord = new Coordinate(row - 1, col - 1);
-                    sb.append(getSymbols(coord)).append(" ");
+                    sb.append(getSymbolAt(coord)).append(" ");
                 }
                 
             }
@@ -209,16 +209,8 @@ public class GameModel implements Subject {
         }
         return sb.toString();
     }
-
-    public int getBoardRows() {
-        return this.board.getRows();
-    }
-
-    public int getBoardColumns() {
-        return this.board.getColumns();
-    }
-
-    public String getSymbols(Coordinate position) {
+    
+    private String getSymbolAt(Coordinate position) {
         if (missedShotIn(position)) return "WW";
         
         if (sunkIn(position)) return "HH";
@@ -237,6 +229,34 @@ public class GameModel implements Subject {
             }
         }
         
+        return "--";
+    }
+
+    public int getBoardRows() {
+        return this.board.getRows();
+    }
+
+    public int getBoardColumns() {
+        return this.board.getColumns();
+    }
+
+    public String getSymbolTesting(Coordinate position) {
+        if (missedShotIn(position)) return "WW";
+        
+        if (sunkIn(position)) return "HH";
+        
+        if (hitIn(position)) return "XX";
+        
+        if (occupies(fleetPlayerOne, position)) {
+            Ship ship = getShipAt(fleetPlayerOne, position);
+            return ship.piece() + "1";
+        }
+        
+        if (occupies(fleetPlayerTwo, position)) {
+            Ship ship = getShipAt(fleetPlayerTwo, position);
+            return ship.piece() + "2";
+        }
+            
         return "--";
     }
 
