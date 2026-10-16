@@ -2,86 +2,85 @@ package org.batallanaval;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.batallanaval.resources.EmptyFactory;
 import org.batallanaval.resources.TestFactoryFour;
+import org.batallanaval.resources.TestHelper;
 
+import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class PlacePairwiseSteps {
     
-    GameModel model = new GameModel(new StandardBoard());
+    GameModel model;
     GamePhase phase;
     boolean result;
     Exception error;
+    Coordinate pos;
 
-    @Given("el juego se encuentra en fase {string}")
-    public void el_juego_se_encuentra_en_fase(String string) {
-        if (!string.equals("Setup")) {
-            model.setPhase(GamePhase.PLAYING);
-        } else {
-            model.setPhase(GamePhase.SETUP);
+    @Before
+    public void set_version() {
+        this.model = new GameModel(new StandardBoard());
+        this.model.setVersion(new TestFactoryFour());
+    }
+
+    @Given("el juego se encuentra en fase SETUP")
+    public void el_juego_se_encuentra_en_fase() {
+        assertEquals(model.getPhase(), GamePhase.SETUP);
+    }
+
+    @Given("el juego no se encuentra en fase SETUP")
+    public void el_juego_no_se_encuentra_en_fase_setup() {
+        assertNotEquals(model.getPhase(), GamePhase.SETUP);
+    }
+
+    @Given("el estado de la partida es el siguiente:")
+    public void el_estado_de_la_partida_es_el_siguiente(String docString) {
+        TestHelper.setBoardFromString(model, docString);
+    }
+
+    @When("el jugador {string} posiciona un barco en {string}")
+    public void el_jugador_posiciona_un_barco_en(String string, String string2) {
+        pos = InputParser.parseCoordinate(string2);
+        try {
+            this.result = model.placeShip(pos, Orientation.HORIZONTAL);
+        } catch (Exception e) {
+            error = e;
         }
     }
 
-    @Given("la flota del jugador se encuentra {string}")
-    public void la_flota_del_jugador_se_encuentra(String string) {
-        if (string.equals("Con barcos")) {
-            model.setVersion(new TestFactoryFour());
-        } else {
-            model.setVersion(new EmptyFactory());
-        }
+    @Then("el resultado de la operación es true")
+    public void el_resultado_de_la_operación_es_true() {
+        assertTrue(result);
     }
 
-    @When("el modelo registra un posicionamiento en una celda {string}")
-    public void el_modelo_debe_registrar_un_posicionamiento_en_una_celda(String string) {
-        Coordinate coord = new Coordinate(0, 5);
-        if (string.equals("Ocupada amigo")) {
-            try {
-                model.placeShip(coord, Orientation.HORIZONTAL);
-                model.setTurn(true);
-            } catch (Exception e) {
-                error = e;
-            }
-        } else if (string.equals("Ocupada enemigo")) {
-            try {
-                model.setTurn(false);
-                model.placeShip(coord, Orientation.HORIZONTAL);
-            } catch (Exception e) {
-                error = e;
-            }
-        }
+    @Then("la operación lanza la siguiente excepción:")
+    public void la_operación_lanza_la_siguiente_excepción(String docString) {
+        String excStr = error.getMessage();
+        assertEquals(docString, excStr);
     }
 
-    @When("el barco se ubica {string}")
-    public void el_barco_se_ubica(String string) {
-        if (string.equals("Fuera del tablero")) {
-            try {
-                result = model.placeShip(new Coordinate(0, 10), Orientation.HORIZONTAL);
-            } catch (Exception e) {
-                error = e;
-            }
-        } else {
-            try {
-                result = model.placeShip(new Coordinate(0, 5), Orientation.HORIZONTAL);
-            } catch (Exception e) {
-                error = e;
-            }
-        }
+    @Then("la operación retorna false porque la posición está ocupada")
+    public void la_operación_retorna_false_porque_la_posición_está_ocupada() {
+        assertFalse(result);
     }
 
-    @Then("la operación da como resultado {string}")
-    public void la_operación_da_como_resultado(String string) {
-        if (string.equals("true")) {
-            assertTrue(result);
-        } else if (string.equals("false")) {
-            assertFalse(result);
-        } else if (string.equals("Exception")) {
-            assertEquals("No se puede posicionar un barco en una fase distinta a SETUP", error.getMessage());
-        }
+    @Then("la operación retorna false porque el barco sale del tablero")
+    public void la_operación_retorna_false_porque_el_barco_sale_del_tablero() {
+        assertFalse(result);
+    }
+
+    @Then("la operación retorna false porque la posición está ocupada y el barco sale del tablero")
+    public void la_operación_retorna_false_porque_la_posición_está_ocupada_y_el_barco_sale_del_tablero() {
+        assertFalse(result);
+    }
+
+    @Then("el tablero resultante es el siguiente:")
+    public void el_tablero_resultante_es_el_siguiente(String docString) {
+        assertEquals(docString, TestHelper.generateStringFromModel(model));
     }
 
 }

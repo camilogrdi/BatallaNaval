@@ -8,9 +8,6 @@ import org.batallanaval.resources.TestFactoryOne;
 import org.batallanaval.resources.TestHelper;
 import org.batallanaval.resources.TestView;
 import org.batallanaval.versionFactory.FirstVersionFactory;
-import org.batallanaval.versionFactory.FourthVersionFactory;
-import org.batallanaval.versionFactory.SecondVersionFactory;
-import org.batallanaval.versionFactory.ThirdVersionFactory;
 import org.batallanaval.versionFactory.VersionFactory;
 
 import io.cucumber.java.en.Given;
@@ -21,26 +18,26 @@ public class ControllerSteps {
 
     private TestView view;
     private GameController controller;
-
     private GameModel model;
     private VersionFactory factory;
-    Exception error;
 
     @Given("un modelo del juego versión uno en el siguiente estado:")
     public void un_modelo_del_juego_versión_uno(String board) {
         this.model = new GameModel(new StandardBoard());
-        this.model.setVersion(new TestFactoryOne());
         this.view = new TestView();
         this.controller = new GameController(model, view);
+        
+        this.model.setVersion(new TestFactoryOne());
         TestHelper.setBoardFromString(model, board);
     }
 
     @Given("un modelo del juego versión cuatro en el siguiente estado:")
     public void un_modelo_del_juego_versión_cuatro(String board) {
         this.model = new GameModel(new StandardBoard());
-        this.model.setVersion(new TestFactoryFour());
         this.view = new TestView();
         this.controller = new GameController(model, view);
+        
+        this.model.setVersion(new TestFactoryFour());
         TestHelper.setBoardFromString(model, board);
     }
 
@@ -58,12 +55,9 @@ public class ControllerSteps {
 
         String version = "";
         version = controller.selectVersion();
-        this.factory = switch (version) {
-            case "ONE" -> new FirstVersionFactory();
-            case "TWO" -> new SecondVersionFactory();
-            case "THREE" -> new ThirdVersionFactory();
-            default -> new FourthVersionFactory();
-        };
+        if (version.equals("ONE")) {
+            this.factory = new FirstVersionFactory();
+        }
 
         model.setVersion(this.factory);
     }
@@ -79,11 +73,6 @@ public class ControllerSteps {
     @When("el jugador {string} dispara a la posición: {string}")
     public void el_jugador_dispara_a_una_posición_vacía(String player, String position) {
         view.enqueueInput(position);
-        if (player.equals("uno")) {
-            model.setTurn(true);
-        } else {
-            model.setTurn(false);
-        }
 
         controller.runCombatTurn();
     }
