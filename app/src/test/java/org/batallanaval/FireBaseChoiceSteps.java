@@ -3,11 +3,12 @@ package org.batallanaval;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.batallanaval.versionFactory.FirstVersionFactory;
+import org.batallanaval.resources.TestFactoryOne;
+import org.batallanaval.resources.TestHelper;
 
+import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -20,47 +21,30 @@ public class FireBaseChoiceSteps {
     boolean res;
     Exception error;
 
-    @Given("un juego en fase {string}")
-    public void un_juego_en_fase(String string) {
-        model = new GameModel(new StandardBoard());
-        model.setVersion(new FirstVersionFactory());
-
-        model.placeShip(new Coordinate(0, 0), Orientation.HORIZONTAL);
-        model.setTurn(true);
-        model.placeShip(new Coordinate(0, 1), Orientation.HORIZONTAL);
-        //model.setTurn(false);
-        model.placeShip(new Coordinate(9, 0), Orientation.HORIZONTAL);
-        model.setTurn(false);
-        model.placeShip(new Coordinate(9, 1), Orientation.HORIZONTAL);
-
-        if (string.equals("PLAYING")) {
-            model.setPhase(GamePhase.PLAYING);
-        } else {
-            model.setPhase(GamePhase.SETUP);
-        }
+    @Before 
+    public void set_up() {
+        this.model = new GameModel(new StandardBoard());
+        this.model.setVersion(new TestFactoryOne());
     }
 
-    @Given("la flota del enemigo está {string}")
-    public void la_flota_del_enemigo_está(String string) {
-        if (string.equals("Dañada")) {
-            model.fireProjectile(new Coordinate(9, 1));
-            model.setTurn(true);
-        }
+    @Given("el estado del tablero es:")
+    public void el_estado_del_tablero_es(String docString) {
+        TestHelper.setBoardFromString(model, docString);
     }
 
-    @Given("una posición que contiene {string}")
-    public void una_posición_que_contiene(String string) {
-        if (string.equals("Enemigo")) {
-            attackPos = new Coordinate(9, 0);
-        } else if (string.equals("Amigo")) {
-            attackPos = new Coordinate(0, 0);
-        } else {
-            attackPos = new Coordinate(5, 5);
-        }
+    @Given("el juego se encuentra en fase PLAYING")
+    public void el_juego_se_encuentra_en_fase_playing() {
+        assertEquals(model.getPhase(), GamePhase.PLAYING);
+    }
+        
+    @Given("el juego no se encuentra en fase PLAYING")
+    public void el_juego_no_se_encuentra_en_fase_playing() {
+        assertNotEquals(model.getPhase(), GamePhase.PLAYING);
     }
 
-    @When("el jugador dispara a la posición")
-    public void el_jugador_dispara_a_la_posición() {
+    @When("el jugador {string} dispara un proyectil a {string}")
+    public void el_jugador_dispara_un_proyectil_a(String string, String string2) {
+        attackPos = InputParser.parseCoordinate(string2);
         try {
             res = model.fireProjectile(attackPos);
         } catch (Exception e) {
@@ -68,28 +52,39 @@ public class FireBaseChoiceSteps {
         }
     }
 
-    @Then("el disparo resulta en {string}")
-    public void el_disparo_resulta_en(String string) {
-        if (string.equals("Exitoso")) {
-            assertTrue(res);
-        } else if (string.equals("Fallido")) {
-            assertFalse(res);
-        } else if (string.equals("Excepcion")) {
-            if (error != null) {
-                assertEquals(error.getMessage(), "No se puede disparar proyectiles en una fase distinta a PLAYING");
-            }
+    @Then("la jugada lanza una excepción con el siguiente mensaje:")
+    public void la_jugada_lanza_una_excepción_con_el_siguiente_mensaje(String docString) {
+        if (error != null) {
+            assertEquals(error.getMessage(), docString);
         }
     }
 
-    @Then("la partida {string}")
-    public void la_partida(String string) {
-        if (string.equals("Sigue")) {
-            assertNotEquals(GamePhase.FINISHED, model.getPhase());
-        } else if (string.equals("Termina")) {
-            assertEquals(GamePhase.FINISHED, model.getPhase());
-        } else {
-            assertNotNull(error);
-        }
+    @Then("se produce un impacto que finaliza la partida")
+    public void se_produce_un_impacto_que_finaliza_la_partida() {
+        assertTrue(res);
+        assertEquals(model.getPhase(), GamePhase.FINISHED);
+    }
+
+    @Then("no hay impacto, la posición esta ocupada por un aliado")
+    public void no_hay_impacto_la_posición_esta_ocupada_por_un_aliado() {
+        assertFalse(res);
+        assertEquals(model.getSymbolTesting(attackPos), "B1");
+    }
+
+    @Then("no hay impacto, solo hay agua en la celda")
+    public void no_hay_impacto_solo_hay_agua_en_la_celda() {
+        assertFalse(res);
+        assertEquals(model.getSymbolTesting(attackPos), "WW");
+    }
+
+    @Then("el estado del tablero queda así:")
+    public void el_estado_del_tablero_queda_así(String docString) {
+        assertEquals(docString, TestHelper.generateStringFromModel(model));
+    }
+
+    @Then("el juego sigue")
+    public void el_juego_sigue() {
+        assertNotEquals(model.getPhase(), GamePhase.FINISHED);
     }
 
 }
