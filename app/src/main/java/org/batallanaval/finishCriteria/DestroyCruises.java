@@ -6,7 +6,7 @@ import org.batallanaval.ship.Ship;
 
 /**
  * Implements one of the fourth version's finish criterias
- * The player who destroys every enemy Boat wins
+ * The player who destroys every enemy Cruise wins
  */
 public class DestroyCruises implements FinishCriteria {
 

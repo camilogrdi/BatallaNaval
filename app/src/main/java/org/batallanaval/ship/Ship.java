@@ -19,11 +19,11 @@ public abstract class Ship {
     public abstract String piece();
 
     public void setOrientation(Orientation orientation) {
-        if (orientation.equals(Orientation.HORIZONTAL)) {
-            this.orientation = new HorizontalStrategy();
-        } else {
-            this.orientation = new VerticalStrategy();
-        }
+        this.orientation = switch (orientation) {
+            case VERTICAL -> new VerticalStrategy();
+            case HORIZONTAL -> new HorizontalStrategy();
+            default -> throw new IllegalArgumentException("Invalid orientation in Ship");
+        };
     }
 
     public Set<Coordinate> calculatePositions(Coordinate position) {
