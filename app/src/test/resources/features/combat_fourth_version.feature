@@ -23,3 +23,16 @@ Scenario: Ganador al hundir todos los cruceros del rival
     Then el modelo confirma el impacto en la posición "E7"
     And el barco del jugador "dos" se hunde en la posición "E7"
     And el juego termina con el jugador "uno" como ganador
+    And el tablero queda en el siguiente estado:
+    """
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- C1 C1 -- -- HH HH -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- S1 XX S1 -- -- S2 S2 S2 --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    -- -- -- -- -- -- -- -- -- --
+    """
