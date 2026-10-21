@@ -58,12 +58,14 @@ public class InputParser {
         }
         
         String cleanInput = input.trim().toUpperCase();
-        if (cleanInput.equals("H")) {
-            return Orientation.HORIZONTAL;
-        } else if (cleanInput.equals("V")) {
-            return Orientation.VERTICAL;
-        } else {
-            throw new IllegalArgumentException("Orientación inválida. Ingresa 'H' o 'V'.");
+        
+        switch (cleanInput) {
+            case "H":
+                return Orientation.HORIZONTAL;
+            case "V":
+                return Orientation.VERTICAL;
+            default:
+                throw new IllegalArgumentException("Orientación inválida. Ingresa 'H' o 'V'.");
         }
     }
 }
