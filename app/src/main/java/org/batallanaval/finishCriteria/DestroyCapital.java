@@ -15,7 +15,7 @@ public class DestroyCapital implements FinishCriteria {
         return fleet
             .stream()
             .filter(ship -> ship instanceof Capital)
-            .anyMatch(Ship::isSunk);
+            .allMatch(Ship::isSunk);
     }
     
 
