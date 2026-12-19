@@ -1,9 +1,9 @@
-@version_uno
 Feature: Combate de la primera versión del juego
     El jugador que destruye todos los barcos del rival gana el juego
 
 Scenario: Disparo que no impacta un objetivo
-    Given Un tablero del juego con el siguiente estado:
+    Given un juego versión uno
+    And un tablero en el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
@@ -17,11 +17,11 @@ Scenario: Disparo que no impacta un objetivo
     -- -- -- -- -- -- -- -- -- --
     """
     And el juego se encuentra en fase de PLAYING
-    And es el turno del jugador "uno"
+    And es el turno del jugador uno
 
-    When el jugador "uno" dispara a la posición "E2"
+    When el jugador uno dispara a la posición "E2"
     Then el modelo descarta el impacto en la posición "E2"
-    And pasa a ser turno del jugador "dos"
+    And pasa a ser turno del jugador dos
     And el tablero queda en el siguiente estado:
 
     """
@@ -38,7 +38,8 @@ Scenario: Disparo que no impacta un objetivo
     """
 
 Scenario: Disparo que impacta un objetivo
-    Given Un tablero del juego con el siguiente estado:
+    Given un juego versión uno
+    And un tablero en el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
@@ -52,12 +53,12 @@ Scenario: Disparo que impacta un objetivo
     -- -- -- -- -- -- -- -- -- --
     """
     And el juego se encuentra en fase de PLAYING
-    And es el turno del jugador "uno"
+    And es el turno del jugador uno
 
-    When el jugador "uno" dispara a la posición "E5"
+    When el jugador uno dispara a la posición "E5"
     Then el modelo confirma el impacto en la posición "E5"
-    And el barco del jugador "dos" se hunde en la posición "E5"
-    And pasa a ser turno del jugador "dos"
+    And el barco del jugador dos se hunde en la posición "E5"
+    And pasa a ser turno del jugador dos
     And el tablero queda en el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
@@ -73,7 +74,8 @@ Scenario: Disparo que impacta un objetivo
     """
 
 Scenario: Disparo que impacta un objetivo y gana el juego
-    Given Un tablero del juego con el siguiente estado:
+    Given un juego versión uno
+    And un tablero en el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
     -- -- -- -- -- -- -- -- -- --
@@ -87,12 +89,12 @@ Scenario: Disparo que impacta un objetivo y gana el juego
     -- -- -- -- -- -- -- -- -- --
     """
     And el juego se encuentra en fase de PLAYING
-    And es el turno del jugador "uno"
+    And es el turno del jugador uno
 
-    When el jugador "uno" dispara a la posición "E5"
+    When el jugador uno dispara a la posición "E5"
     Then el modelo confirma el impacto en la posición "E5"
-    And el barco del jugador "dos" se hunde en la posición "E5"
-    And el juego termina con el jugador "uno" como ganador
+    And el barco del jugador dos se hunde en la posición "E5"
+    And el juego termina con el jugador uno como ganador
     And el tablero queda en el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --

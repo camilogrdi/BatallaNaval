@@ -8,11 +8,9 @@ import io.cucumber.java.en.When;
 
 public class ParserSteps {
     
-    InputParser parser;
-
-    String parsedInput;
-    
-    Exception error;
+    private InputParser parser;
+    private String parsedInput;
+    private Exception error;
 
     @Given("el juego requiere validar la versión según la entrada del usuario")
     public void el_juego_requiere_validar() {

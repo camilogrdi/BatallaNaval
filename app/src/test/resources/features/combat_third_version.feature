@@ -1,10 +1,10 @@
-@version_tres
 Feature: Combate de la tercera versión del juego
     El jugador que destruye el barco capital del rival, o
     destruye los demás barcos que no son capital, gana el juego
 
 Scenario: Ganador al hundir todos los barcos no capitales del rival
-    Given Un tablero del juego con el siguiente estado:
+    Given un juego versión tres
+    And un tablero en el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
     -- S1 XX XX -- -- S2 XX XX --
@@ -18,12 +18,12 @@ Scenario: Ganador al hundir todos los barcos no capitales del rival
     -- -- -- -- -- -- -- -- -- --
     """
     And el juego se encuentra en fase de PLAYING
-    And es el turno del jugador "dos"
+    And es el turno del jugador dos
 
-    When el jugador "dos" dispara a la posición "B2"
+    When el jugador dos dispara a la posición "B2"
     Then el modelo confirma el impacto en la posición "B2"
-    And el barco del jugador "uno" se hunde en la posición "B2"
-    And el juego termina con el jugador "dos" como ganador
+    And el barco del jugador uno se hunde en la posición "B2"
+    And el juego termina con el jugador dos como ganador
     And el tablero queda en el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
@@ -39,7 +39,8 @@ Scenario: Ganador al hundir todos los barcos no capitales del rival
     """
 
 Scenario: Ganador al hundir el barco capital del rival
-    Given Un tablero del juego con el siguiente estado:
+    Given un juego versión tres
+    And un tablero en el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
     -- XX S1 XX -- -- S2 S2 S2 --
@@ -53,12 +54,12 @@ Scenario: Ganador al hundir el barco capital del rival
     -- -- -- -- -- -- -- -- -- --
     """
     And el juego se encuentra en fase de PLAYING
-    And es el turno del jugador "uno"
+    And es el turno del jugador uno
 
-    When el jugador "uno" dispara a la posición "H8"
+    When el jugador uno dispara a la posición "H8"
     Then el modelo confirma el impacto en la posición "H8"
-    And el barco del jugador "dos" se hunde en la posición "H8"
-    And el juego termina con el jugador "uno" como ganador
+    And el barco del jugador dos se hunde en la posición "H8"
+    And el juego termina con el jugador uno como ganador
     And el tablero queda en el siguiente estado:
     """
     -- -- -- -- -- -- -- -- -- --
